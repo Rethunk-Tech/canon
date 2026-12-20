@@ -69,3 +69,21 @@ test('resolve prints a JSON artifact formatted and any other artifact as its own
   )
   expect(xml).toBe(readFileSync(join(ROOT, 'dotnet', 'build', 'Directory.Build.targets'), 'utf8'))
 })
+
+test('Biome artifacts extend nothing, so a consumer extends order cannot reset a rule', () => {
+  const lintsImg = (order: string[]): boolean => {
+    const repo = mkdtempSync(join(scratch, 'order-'))
+    Bun.spawnSync(['git', 'init', '-q'], { cwd: repo })
+    const paths = order.map((p) => join(ROOT, 'ts', p, '@biomejs', 'biome.jsonc'))
+    writeFileSync(join(repo, 'biome.jsonc'), JSON.stringify({ extends: paths }))
+    writeFileSync(join(repo, 'x.tsx'), 'export const X = () => <img src="a" alt="" />;\n')
+    const run = Bun.spawnSync([join(ROOT, 'node_modules', '.bin', 'biome'), 'lint', 'x.tsx'], {
+      cwd: repo,
+      stdout: 'pipe',
+      stderr: 'pipe',
+    })
+    return `${run.stdout}${run.stderr}`.includes('noImgElement')
+  }
+  expect(lintsImg(['', 'next', 'react'])).toBe(true)
+  expect(lintsImg(['', 'react', 'next'])).toBe(true)
+}, 30_000)

@@ -3,7 +3,11 @@
 
   // canon's own config IS canon's artifact, by reference. Restating it would let the
   // repository that defines the standard drift from it silently.
-  "extends": ["./ts/@types/bun/@biomejs/biome.jsonc", "./ts/__context/cli/@biomejs/biome.jsonc"],
+  "extends": [
+    "./ts/@biomejs/biome.jsonc",
+    "./ts/@types/bun/@biomejs/biome.jsonc",
+    "./ts/__context/cli/@biomejs/biome.jsonc"
+  ],
 
   "files": {
     // The tree holds reference artifacts: configs for other repositories, not

@@ -50,7 +50,7 @@ A `key:` names an artifact beside its own file. To let one entry state what many
 share, it may be `<entry file path from the tree root>:<artifact>#path`
 (`ts/react/typescript.md:tsconfig.json#extends`): lint resolves it, counts it as the
 explanation of that file's setting, and verify judges it as if the entry sat in that file,
-only where that file binds. `forbids:` stays beside its own file. The `extends` entry is one
+only where that file binds. `forbids:` stays beside its own file. The tsconfig `extends` entry is one
 of these: `ts-types-bun-biomejs-biome-00001` covers every delta's parent link.
 
 `**Instead of.**` rejects a setting or
@@ -92,7 +92,9 @@ elsewhere the artifact is full. Rules with no config file carry the literal inli
 A repository's tool config `extends` the published `@rethunk/canon` artifacts and adds only
 its own keys. An artifact's package path is its tree path, as
 `@rethunk/canon/ts/__context/library/@biomejs/biome.jsonc`; list every artifact that applies.
-A tsconfig `extends` array lets later entries win, so framework artifacts come before context
+Biome artifacts other than the base carry only their own delta and do not extend the base, so
+list the base first and the rest in any order: two that set one key differently are a conflict
+`canon lint` reports. A tsconfig `extends` array lets later entries win, so framework artifacts come before context
 ones. On a canon bump: update the package, re-run `canon verify`.
 
 Optional root `canon.toml`:

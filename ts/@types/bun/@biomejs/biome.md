@@ -9,25 +9,15 @@ used-by: Rethunk-Tech/canon
 
 ### canon ts-types-bun-biomejs-biome-00001
 
-**Rule.** A delta extends its parent artifact rather than restating it.
+**Rule.** A tsconfig delta extends its parent artifact rather than restating it.
 **Why.** Restating the parent is a second copy that drifts; the chain is the single source ([DESIGN.md](../../../../DESIGN.md) Artifacts). A delta that adds one array member would restate the list, since `extends` replaces arrays.
 **Instead of.** Flattening the parent into the delta.
 implements: patterns-single-source-00001
-key: biome.jsonc#extends
 key: ts/@types/bun/typescript.md:tsconfig.json#extends
 key: ts/__context/library/typescript.md:tsconfig.json#extends
 key: ts/expo/typescript.md:tsconfig.json#extends
 key: ts/next/typescript.md:tsconfig.json#extends
 key: ts/react/typescript.md:tsconfig.json#extends
-key: ts/__context/cli/@biomejs/biome.md:biome.jsonc#extends
-key: ts/__context/i18n/@biomejs/biome.md:biome.jsonc#extends
-key: ts/__context/library/@biomejs/biome.md:biome.jsonc#extends
-key: ts/__context/monorepo/@biomejs/biome.md:biome.jsonc#extends
-key: ts/class-variance-authority/@biomejs/biome.md:biome.jsonc#extends
-key: ts/expo/@biomejs/biome.md:biome.jsonc#extends
-key: ts/next/@biomejs/biome.md:biome.jsonc#extends
-key: ts/react/@biomejs/biome.md:biome.jsonc#extends
-key: ts/tailwindcss/@biomejs/biome.md:biome.jsonc#extends
 severity: recommended
 
 ### canon ts-types-bun-biomejs-biome-00002

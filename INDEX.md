@@ -221,7 +221,7 @@ line is a summary; the entry holds the rest.
 - `ts-tailwindcss-biomejs-biome-00002` recommended [ts/tailwindcss/@biomejs/biome.md](ts/tailwindcss/@biomejs/biome.md) — A stylesheet's own rules sit in a cascade layer, and only the overrides that must beat everything, such as print and reduced motion, stay unlayered.
 - `ts-turbo-00001` required [ts/turbo.md](ts/turbo.md) — `.turbo` is gitignored.
 - `ts-turbo-00002` recommended [ts/turbo.md](ts/turbo.md) — The `typecheck` task declares `*.tsbuildinfo` in its `outputs`.
-- `ts-types-bun-biomejs-biome-00001` recommended [ts/@types/bun/@biomejs/biome.md](ts/@types/bun/@biomejs/biome.md) — A delta extends its parent artifact rather than restating it.
+- `ts-types-bun-biomejs-biome-00001` recommended [ts/@types/bun/@biomejs/biome.md](ts/@types/bun/@biomejs/biome.md) — A tsconfig delta extends its parent artifact rather than restating it.
 - `ts-types-bun-biomejs-biome-00002` required [ts/@types/bun/@biomejs/biome.md](ts/@types/bun/@biomejs/biome.md) — `Bun` is declared as a global.
 - `ts-types-bun-typescript-00001` required [ts/@types/bun/typescript.md](ts/@types/bun/typescript.md) — `types` is stated, it includes `bun`, and it never includes `node`.
 - `ts-typescript-00001` required [ts/typescript.md](ts/typescript.md) — `strict` is on.
