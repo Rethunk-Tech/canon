@@ -9,7 +9,7 @@ pinned() {
   bin="$cache/$name"
   src="$bin"
   [ -n "$member" ] && src="$cache/$name.archive"
-  if ! echo "$sha256  $src" | sha256sum -c --status - 2>/dev/null; then
+  if ! echo "$sha256  $src" | sha256sum -c --status - >/dev/null 2>&1; then
     mkdir -p "$cache"
     tmp=$(mktemp -p "$cache")
     trap 'rm -f "$tmp"' EXIT
