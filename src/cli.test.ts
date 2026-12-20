@@ -45,7 +45,7 @@ describe('--version', () => {
   test('prints the version line and exits 0', () => {
     const run = runCanon(['--version'])
     expect(run.status).toBe(0)
-    expect(run.stdout.trim()).toMatch(/^canon 0\.1\.0 \(/)
+    expect(run.stdout.trim()).toMatch(/^canon \d+\.\d+\.\d+ \(/)
   })
 })
 

@@ -1,6 +1,6 @@
 {
   "name": "@rethunk/canon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Prose entries and reference config artifacts for TypeScript, Go, Python, Rust and .NET repositories, with a CLI that lints the tree and verifies repositories against it.",
   "license": "MIT",
   "repository": {
