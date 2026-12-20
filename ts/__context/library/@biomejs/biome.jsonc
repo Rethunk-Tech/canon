@@ -1,0 +1,14 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+
+  // canon ts-types-bun-biomejs-biome-00001
+  "extends": ["../../../@biomejs/biome.jsonc"],
+
+  "overrides": [
+    // canon ts-context-library-biomejs-biome-00001
+    {
+      "includes": ["**/src/index.ts"],
+      "linter": { "rules": { "performance": { "noBarrelFile": "off" } } }
+    }
+  ]
+}

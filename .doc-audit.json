@@ -1,0 +1,4 @@
+{
+  "skip": ["stale-ref"],
+  "_comment": "Canon documents filenames that live in consuming repos (logger.ts, proxy.ts, database.types.ts, ./x.ts, Next generated routes). Those names are the subject of the rules, not files in this checkout."
+}

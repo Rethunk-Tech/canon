@@ -1,0 +1,29 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+
+  // canon's own config IS canon's artifact, by reference. Restating it would let the
+  // repository that defines the standard drift from it silently.
+  "extends": ["./ts/@types/bun/@biomejs/biome.jsonc", "./ts/__context/cli/@biomejs/biome.jsonc"],
+
+  "files": {
+    // The tree holds reference artifacts: configs for other repositories, not
+    // configuration of this one. Without this the scanner loads them as nested roots.
+    // This list replaces the extended one, so it restates canon's own exclusions.
+    "includes": [
+      "!**/*.dc.html",
+      "!**/*.min.js",
+      "!**/database.types.ts",
+      "!**/design/doc-page.js",
+      "!**/design/support.js",
+      "!**/generated",
+      "!**/vendor",
+      "!.claude",
+      "!src/ci.fixtures",
+      "!dotnet",
+      "!go",
+      "!rust",
+      "!shared",
+      "!ts"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# The go.mod artifact states a value; it is not a Go module of canon's own.
+exclude = ["go/__patterns/go-mod"]

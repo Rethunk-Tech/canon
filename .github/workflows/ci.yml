@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # canon.test.ts shells out to the real `gate` binary; the runner has none.
+      # Pin the module by commit, not a floating tag.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install gate
+        run: |
+          go install github.com/Rethunk-Tech/rethunk-gate-cli/cmd/gate@52d5d0ea0af72e69fe7cddfeb9e8f24fc4fcf929 # v0.12.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - uses: Rethunk-Tech/gh-actions/setup-bun@87cc6c4b486ae89f253f44bc5fa028e21ceaaf35 # v1.38
+        with:
+          run-audit: "true"
+          run-test: "true"
+
+      - name: Secret scan
+        if: ${{ !cancelled() }}
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          RANGE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" |
+            tar -xz -C "$RUNNER_TEMP" gitleaks
+          # A new branch pushes an all-zero before SHA and a force-push one this clone does not
+          # hold: scan the pushed commit alone.
+          # shellcheck disable=SC2016 # github.event.before is quoted for the CLI, not the shell
+          if [ -z "$RANGE" ] || [[ "$RANGE" =~ ^0+$ ]] || ! git cat-file -e "$RANGE^{commit}"; then
+            "$RUNNER_TEMP/gitleaks" git --redact --no-banner --log-opts="$SHA"
+          else
+            "$RUNNER_TEMP/gitleaks" git --redact --no-banner --log-opts="$RANGE..$SHA"
+          fi
+
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: bun run lint
+
+      - name: Typecheck
+        if: ${{ !cancelled() }}
+        run: bun run typecheck
+
+      - name: Shellcheck
+        if: ${{ !cancelled() }}
+        run: gate run shell

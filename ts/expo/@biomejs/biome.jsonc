@@ -1,0 +1,19 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+
+  // canon ts-types-bun-biomejs-biome-00001
+  "extends": ["../../@biomejs/biome.jsonc"],
+
+  "linter": {
+    "rules": {
+      "correctness": {
+        // canon ts-expo-biomejs-biome-00001
+        "noReactNativeRawText": "error"
+      },
+      "style": {
+        // canon ts-expo-biomejs-biome-00002
+        "noReactNativeLiteralColors": "error"
+      }
+    }
+  }
+}

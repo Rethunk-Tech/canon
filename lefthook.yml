@@ -1,0 +1,11 @@
+# canon patterns-hooks-00001 (pre-commit: gitleaks only) and patterns-hooks-00002 (pre-push: gate)
+pre-commit:
+  jobs:
+    - name: gitleaks
+      run: gitleaks git --pre-commit --staged --redact --no-banner --log-level warn
+
+# gate: go install github.com/Rethunk-Tech/rethunk-gate-cli/cmd/gate@<version>
+pre-push:
+  jobs:
+    - name: gate
+      run: gate

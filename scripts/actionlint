@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs the pinned actionlint, checked against a baked checksum.
+set -eu
+VERSION=1.7.12
+SHA256=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+ARCHIVE="actionlint_${VERSION}_linux_amd64.tar.gz"
+URL="https://github.com/rhysd/actionlint/releases/download/v${VERSION}/${ARCHIVE}"
+
+# shellcheck source=shared/pinned.sh
+. "$(dirname "$0")/../shared/pinned.sh"
+pinned actionlint "$VERSION" "$SHA256" "$URL" actionlint
+exec "$bin" "$@"

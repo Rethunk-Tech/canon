@@ -1,0 +1,5 @@
+{
+  "skip": ["path-drift", "wall-of-text"],
+  "skip_paths": ["src/headers.fixtures/**"],
+  "allow_flags": ["--locked-mode", "--no-git", "--no-verify", "--break-system-packages", "--pdb"]
+}

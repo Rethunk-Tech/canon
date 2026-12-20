@@ -1,0 +1,22 @@
+# The [lints.clippy] table to merge into a crate's Cargo.toml. Each lint listed
+# here is at zero, so denying it stops it coming back. The [package] table is a
+# placeholder that makes this a valid manifest on its own; name, version and edition
+# belong to the crate.
+[package]
+name = "canon-reference"
+version = "0.0.0"
+edition = "2024"
+
+[lints.clippy]
+needless_pass_by_ref_mut = "deny"
+assigning_clones = "deny"
+redundant_clone = "deny"
+format_push_string = "deny"
+cast_precision_loss = "deny"
+cast_possible_truncation = "deny"
+cast_possible_wrap = "deny"
+cast_sign_loss = "deny"
+doc_markdown = "deny"
+map_unwrap_or = "deny"
+missing_const_for_fn = "deny"
+use_self = "deny"

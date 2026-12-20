@@ -1,0 +1,18 @@
+# Root docs only. INDEX.md is checked for staleness and every tree entry under __patterns, ts, go, python, rust and dotnet is test and lint input, so none of those are listed.
+inert = ["AGENTS.md", "CLAUDE.md", "HUMANS.md", "README.md", "DESIGN.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE*"]
+
+# Detection would run PATH actionlint; scripts/actionlint runs the pinned binary instead.
+# No-op in CI: a runner's download of the pinned binary fails the whole run whenever GitHub
+# release downloads answer 504. A maintainer's pre-push hook runs it; a contributor's pull
+# request has no such hook, so its workflow edits are linted when a maintainer gates the branch.
+[gates.workflows]
+run = '[ -n "$CI" ] || gate actions-allowed ./scripts/actionlint'
+
+# The Python and Rust artifacts are reference configs for consumers, not projects of canon's own.
+[detect]
+exclude = ["python/pyproject", "rust/cargo"]
+
+# Local-only secret scan; CI scans the pushed range with a pinned gitleaks.
+[gates.gitleaks]
+timeout = "2m"
+run = '[ -n "$CI" ] || gitleaks git --redact --no-banner --log-level warn'

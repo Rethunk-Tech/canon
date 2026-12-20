@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "../../typescript/tsconfig.json",
+  "compilerOptions": {
+    // canon ts-expo-typescript-00001
+    "types": ["react"]
+  }
+}

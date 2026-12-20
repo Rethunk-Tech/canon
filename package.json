@@ -1,0 +1,53 @@
+{
+  "name": "@rethunk/canon",
+  "version": "0.1.0",
+  "description": "Prose entries and reference config artifacts for TypeScript, Go, Python, Rust and .NET repositories, with a CLI that lints the tree and verifies repositories against it.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rethunk-Tech/canon.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "bin": {
+    "canon": "./src/cli.ts"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "!src/headers.fixtures",
+    "!src/ci.fixtures",
+    "!src/test-verify.ts",
+    "ts",
+    "go",
+    "python",
+    "rust",
+    "!rust/cargo/Cargo.lock",
+    "dotnet",
+    "__patterns",
+    "shared",
+    "INDEX.md",
+    "HUMANS.md",
+    "DESIGN.md",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "lint": "bunx @biomejs/biome check --error-on-warnings . && bun src/cli.ts lint && bun src/cli.ts verify .",
+    "index": "bun src/cli.ts index",
+    "typecheck": "bunx tsc -b --noEmit --pretty false",
+    "test": "bun test --parallel --no-isolate"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}

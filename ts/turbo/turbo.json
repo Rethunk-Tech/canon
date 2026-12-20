@@ -1,0 +1,7 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    // canon ts-turbo-00002
+    "typecheck": { "outputs": ["*.tsbuildinfo"] }
+  }
+}

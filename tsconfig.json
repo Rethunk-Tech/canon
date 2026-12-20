@@ -1,0 +1,8 @@
+{
+  "extends": "./ts/@types/bun/typescript/tsconfig.json",
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "Preserve"
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,3 @@
+[install]
+# canon ts-expo-bun-00001
+linker = "hoisted"

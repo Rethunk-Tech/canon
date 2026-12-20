@@ -1,0 +1,6 @@
+<Project>
+  <!-- packages.lock.json pins what floating package versions resolved to; CI restores with the locked-mode flag. -->
+  <PropertyGroup>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+</Project>
