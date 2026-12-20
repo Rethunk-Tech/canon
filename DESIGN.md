@@ -90,7 +90,10 @@ elsewhere the artifact is full. Rules with no config file carry the literal inli
 ## Consumer model
 
 A repository's tool config `extends` the published `@rethunk/canon` artifacts and adds only
-its own keys. On a canon bump: update the package, re-run `canon verify`.
+its own keys. An artifact's package path is its tree path, as
+`@rethunk/canon/ts/__context/library/@biomejs/biome.jsonc`; list every artifact that applies.
+A tsconfig `extends` array lets later entries win, so framework artifacts come before context
+ones. On a canon bump: update the package, re-run `canon verify`.
 
 Optional root `canon.toml`:
 
