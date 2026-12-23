@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
 
   // canon's own config IS canon's artifact, by reference. Restating it would let the
   // repository that defines the standard drift from it silently.
