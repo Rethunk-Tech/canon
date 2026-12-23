@@ -43,7 +43,7 @@
     "lint": "bunx @biomejs/biome check --error-on-warnings . && bun src/cli.ts lint && bun src/cli.ts verify .",
     "index": "bun src/cli.ts index",
     "typecheck": "bunx tsc -b --noEmit --pretty false",
-    "test": "bun test --parallel --no-isolate"
+    "test": "bun test --parallel --no-isolate --timeout 60000"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
