@@ -23,9 +23,6 @@
       "!**/vendor",
       "!.claude",
       "!src/ci.fixtures",
-      "!dotnet",
-      "!go",
-      "!rust",
       "!shared",
       "!ts"
     ]

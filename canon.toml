@@ -3,8 +3,5 @@ exclude = ["go/__patterns/go-mod"]
 
 [deviations]
 "ts-biomejs-biome-00002 !src/ci.fixtures" = "workflow fixtures the tests read as data, not this repository's own config"
-"ts-biomejs-biome-00002 !dotnet" = "reference artifacts for other repositories; Biome would load the configs as nested roots"
-"ts-biomejs-biome-00002 !go" = "reference artifacts for other repositories; Biome would load the configs as nested roots"
-"ts-biomejs-biome-00002 !rust" = "reference artifacts for other repositories; Biome would load the configs as nested roots"
-"ts-biomejs-biome-00002 !shared" = "shell scripts consumers copy verbatim; nothing Biome reads"
+"ts-biomejs-biome-00002 !shared" = "scripts consumers copy verbatim and run outside this repository's rules"
 "ts-biomejs-biome-00002 !ts" = "reference artifacts for other repositories; Biome would load the configs as nested roots"
