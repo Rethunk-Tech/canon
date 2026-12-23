@@ -9,6 +9,10 @@ export const BIOME = 'biome.jsonc'
 
 const SHOWN_GLOBS = 3 // declarations a message names before eliding the rest
 
+// A ceiling's exempt files are already listed in the Biome config, so `"<id> <group>/<rule> *"` declares them all.
+const CEILING = /^noExcessive/u
+const ONE_FILE = /^(\*\*\/)?[^*?[\]{}!]+\.\w+$/u
+
 /**
  * A rule a repository's override relaxes for paths canon's overrides do not cover. It is
  * charged to the entry that states the rule, or to the one that turns every rule on. It is
@@ -62,10 +66,18 @@ export function relaxationDeviations(
       if (entry === undefined) {
         return []
       }
+      const everyFile = `${entry.id} ${group}/${rule} *`
+      const listed =
+        CEILING.test(rule) && check.declared.has(everyFile)
+          ? globs.filter((g) => ONE_FILE.test(g))
+          : []
+      if (listed.length > 0) {
+        check.used.add(everyFile)
+      }
       const missing = undeclaredKeys(
         check,
         entry.id,
-        globs.map((g) => `${group}/${rule} ${g}`),
+        globs.filter((g) => !listed.includes(g)).map((g) => `${group}/${rule} ${g}`),
       )
       const names = missing.slice(0, SHOWN_GLOBS).map((k) => JSON.stringify(k))
       const more = missing.length > SHOWN_GLOBS ? `, and ${missing.length - SHOWN_GLOBS} more` : ''

@@ -163,6 +163,39 @@ describe("a workspace member's Biome config", () => {
   })
 })
 
+describe('one declaration for a ceiling', () => {
+  const Rule = 'complexity/noExcessiveCognitiveComplexity'
+  const verify = (key: string, includes: string[], rules: object) =>
+    verifyRepo(
+      trackedRepo({
+        'package.json': JSON.stringify({ name: 'x', devDependencies: { '@biomejs/biome': '2' } }),
+        'biome.json': JSON.stringify({ overrides: [{ includes, linter: { rules } }] }),
+        'canon.toml': `[deviations]\n"${key}" = "why"\n`,
+      }),
+      files,
+    )
+  const ceiling = { complexity: { noExcessiveCognitiveComplexity: 'off' } }
+  const undeclared = (r: ReturnType<typeof verify>) =>
+    r.deviations.filter((d) => d.key === 'overrides' && !d.declared).map((d) => d.declareKeys)
+
+  test('covers every listed file, and nothing wider than a file', () => {
+    const key = `ts-biomejs-biome-00012 ${Rule} *`
+    const listed = verify(key, ['src/a.ts', '**/src/b.tsx'], ceiling)
+    expect(undeclared(listed)).toEqual([])
+    expect(listed.warnings.filter((w) => w.includes('matches nothing'))).toEqual([])
+    expect(undeclared(verify(key, ['src/a.ts', 'src/**', '**'], ceiling))).toEqual([
+      [`ts-biomejs-biome-00012 ${Rule} src/**`, `ts-biomejs-biome-00012 ${Rule} **`],
+    ])
+  })
+
+  test('is refused for a rule that is not a ceiling', () => {
+    const key = 'ts-biomejs-biome-00006 suspicious/noDebugger'
+    expect(
+      undeclared(verify(`${key} *`, ['src/a.ts'], { suspicious: { noDebugger: 'off' } })),
+    ).toEqual([[`${key} src/a.ts`]])
+  })
+})
+
 describe('golangci settings that switch linters off', () => {
   const canonYml = readFileSync(
     join(import.meta.dir, '..', 'go', 'golangci-lint', '.golangci.yml'),

@@ -104,7 +104,9 @@ Optional root `canon.toml`:
   matches nothing warns as stale. golangci exclusions: `"go-golangci-lint-00014 paths:internal/rardecode"`
   for a `paths` item, `"go-golangci-lint-00014 rules:_test\\.go:gosec"` for one linter of a rule
   (`*` stands for no path or no linter), `presets:<name>`. Biome relaxations: rule plus override
-  include, `"ts-biomejs-biome-00006 performance/noBarrelFile src/**"` (`**` for the top-level config). The
+  include, `"ts-biomejs-biome-00006 performance/noBarrelFile src/**"` (`**` for the top-level config).
+  For a `noExcessive*` ceiling, `*` covers every override include that names one file,
+  `"ts-biomejs-biome-00012 complexity/noExcessiveCognitiveComplexity *"`; a directory or the top level still needs its own key. The
   failing finding prints the exact key to add. Listed members follow the same rule: one key per
   member a repository adds to a list canon states, `"go-golangci-lint-00013 ireturn.allow:Engine"`,
   `"go-golangci-lint-00011 gomoddirectives.replace-allow-list:<module>"`, and one per gitleaks
