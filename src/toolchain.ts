@@ -4,6 +4,7 @@ import { isPlainObject, parseConfig } from './jsonc.ts'
 import { read } from './tracked.ts'
 
 const SOURCE = /\.[cm]?tsx?$/u
+const FAILS_OR_WRITES = /^--(?:write|fix|apply|error-on-warnings)\b/u
 
 /** Words that may stand between the start of a command and the program it runs. */
 const RUNNER =
@@ -62,6 +63,24 @@ function tscSolutionBuild(dir: string): string | null {
     : `${hits.map((c) => c.at).join(', ')} runs tsc without -b against a solution-style tsconfig, which checks nothing; use \`tsc -b\``
 }
 
+const BIOME = /^(?:\S*\/)?(?:biome|@biomejs\/biome(?:@\S+)?)$/u
+
+function biomeErrorOnWarnings(dir: string): string | null {
+  const hits = packageCommands(dir).filter((command) => {
+    const args = argsOf(command, BIOME)
+    const verb = args?.find((a) => !a.startsWith('-'))
+    return (
+      args !== null &&
+      (verb === 'check' || verb === 'ci') &&
+      !args.some((a) => FAILS_OR_WRITES.test(a))
+    )
+  })
+  return hits.length === 0
+    ? null
+    : `${hits.map((c) => c.at).join(', ')} runs Biome without --error-on-warnings, so a warning passes; add the flag`
+}
+
 export const TOOLCHAIN_CHECKS: Record<string, (dir: string) => string | null> = {
   'tsc-solution-build': tscSolutionBuild,
+  'biome-error-on-warnings': biomeErrorOnWarnings,
 }

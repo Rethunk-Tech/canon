@@ -43,3 +43,20 @@ test('tsc without -b fails only against a solution-style tsconfig', () => {
     ),
   ).toBeNull()
 })
+
+test('biome check needs --error-on-warnings unless it writes', () => {
+  expect(
+    check('biome-error-on-warnings', repo({ 'package.json': scripts({ lint: 'biome check .' }) })),
+  ).not.toBeNull()
+  expect(
+    check(
+      'biome-error-on-warnings',
+      repo({
+        'package.json': scripts({
+          lint: 'bunx @biomejs/biome ci --error-on-warnings',
+          fix: 'biome check --write .',
+        }),
+      }),
+    ),
+  ).toBeNull()
+})

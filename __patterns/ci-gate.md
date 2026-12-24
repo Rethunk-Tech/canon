@@ -16,14 +16,15 @@ severity: recommended
 
 ### canon patterns-ci-gate-00002
 
-**Rule.** The lint step fails on a warning: Biome runs as `biome check --error-on-warnings`.
+**Rule.** The lint step fails on a warning: a script that runs `biome check` or `biome ci` without `--write` or `--fix` passes `--error-on-warnings`.
 **Why.** `biome check` and `biome ci` both exit 0 on a warning, so a warning never turns
 the gate red and accumulates unseen. `--error-on-warnings` fails on a warning but passes
 info-level diagnostics, so a rule that must fail the gate is set to `error`; that is why
 the size and complexity ceilings are error level.
 **Instead of.** Relying on every warning being a rule canon pins off, which holds only
 until the next rule that warns is added.
-severity: recommended
+check: biome-error-on-warnings
+severity: required
 
 ### canon patterns-ci-gate-00003
 
