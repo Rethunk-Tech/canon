@@ -1,5 +1,5 @@
 import { afterAll, expect, test } from 'bun:test'
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { CHECKS } from './gate.ts'
@@ -57,4 +57,33 @@ test('todo checks judge entries, the Later section and an empty file', () => {
   expect(bad).toContain('TODO.md:3 "## Later" is not last')
   expect(bad).toContain('TODO.md:5 gives')
   expect(bad).toContain('"### Traps", "### Acceptance"')
+})
+
+const README =
+  '<h1 align="center">x</h1>\n\n---\n\n## Quick start\n\n```sh\nx\n```\n\n[HUMANS.md](HUMANS.md) AGENTS.md\n\n## Features\n\n## Documentation\n\n| a |\n\n© x\n'
+
+test('the README tier checks pass a split layout and name each category', () => {
+  const good = repo({ 'README.md': README, 'HUMANS.md': '## Install\n', 'AGENTS.md': 'a' })
+  const bad = repo({
+    'README.md': '# x\n\n## Install\n\n```md\n## Usage\n[y](gone.md)\n```\n\n[z](./no.md#a)\n',
+    'HUMANS.md': '## Install\n',
+  })
+  const expected = {
+    'doc-tiers': '[agents-missing]',
+    'doc-readme-content': '[readme-install]',
+    'doc-readme-shape': '[readme-title-not-centered]',
+    'doc-duplicate-heading': '[dup-heading]',
+    'doc-stale-ref': 'README.md:10 [stale-ref] links "./no.md"',
+  }
+  for (const [name, part] of Object.entries(expected)) {
+    expect(run(name, good)).toBeNull()
+    expect(`${run(name, bad)}`, name).toContain(part)
+  }
+  expect(run('doc-stale-ref', bad)).not.toContain('gone.md')
+  const templates = join(repo({}), '.github')
+  mkdirSync(templates)
+  writeFileSync(join(templates, 'README.md'), 'x')
+  Bun.spawnSync(['git', '-C', templates, 'init', '-q'])
+  Bun.spawnSync(['git', '-C', templates, 'add', '.'])
+  expect(run('doc-tiers', templates)).toBeNull()
 })

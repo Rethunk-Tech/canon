@@ -12,6 +12,7 @@ import {
 } from './ci.ts'
 import { detectContexts } from './detect.ts'
 import { AGENT_DOC_CHECKS } from './docs-agents.ts'
+import { DOC_TIER_CHECKS } from './docs-tiers.ts'
 import { TODO_CHECKS } from './docs-todo.ts'
 import {
   securityHeadersCsp,
@@ -246,6 +247,7 @@ export const CHECKOUT_CHECKS: ReadonlySet<string> = new Set([
   'no-dependabot-config',
   ...Object.keys(AGENT_DOC_CHECKS),
   ...Object.keys(TODO_CHECKS),
+  ...Object.keys(DOC_TIER_CHECKS),
   ...SHARED_SCRIPTS.map((name) => `shared-script-${name}`),
 ])
 
@@ -277,6 +279,7 @@ export const CHECKS: Record<string, ((dir: string) => string | null) | undefined
   'no-dependabot-config': noDependabotConfig,
   ...AGENT_DOC_CHECKS,
   ...TODO_CHECKS,
+  ...DOC_TIER_CHECKS,
   ...Object.fromEntries(
     SHARED_SCRIPTS.map((name) => [
       `shared-script-${name}`,
