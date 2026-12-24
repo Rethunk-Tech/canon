@@ -21,6 +21,7 @@ import {
   securityHeadersPinning,
 } from './headers.ts'
 import { isPlainObject, parseConfig } from './jsonc.ts'
+import { LIBRARY_CHECKS } from './library.ts'
 import { reqNames } from './pyreq.ts'
 import { SHARED_SCRIPTS, sharedScriptDrift } from './sharedscripts.ts'
 import { CLOSERS, OPENERS, tokenize } from './tstokens.ts'
@@ -248,6 +249,7 @@ export const CHECKOUT_CHECKS: ReadonlySet<string> = new Set([
   ...Object.keys(AGENT_DOC_CHECKS),
   ...Object.keys(TODO_CHECKS),
   ...Object.keys(DOC_TIER_CHECKS),
+  ...Object.keys(LIBRARY_CHECKS),
   ...SHARED_SCRIPTS.map((name) => `shared-script-${name}`),
 ])
 
@@ -280,6 +282,7 @@ export const CHECKS: Record<string, ((dir: string) => string | null) | undefined
   ...AGENT_DOC_CHECKS,
   ...TODO_CHECKS,
   ...DOC_TIER_CHECKS,
+  ...LIBRARY_CHECKS,
   ...Object.fromEntries(
     SHARED_SCRIPTS.map((name) => [
       `shared-script-${name}`,
