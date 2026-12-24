@@ -403,6 +403,8 @@ describe('stale keys in the checkout canon.toml of a nested layout', () => {
     const repo = trackedRepo({
       'canon.toml': '[deviations]\n"ts-biomejs-biome-00001" = "x"\n',
       'frontend/package.json': '{}',
+      // A config that pulls in another is not judged by the hook checks.
+      'lefthook.yml': 'extends: [shared.yml]\n',
     })
     const { stdout } = runCanon(['verify', repo])
     expect(stdout).toContain('no config canon governs')

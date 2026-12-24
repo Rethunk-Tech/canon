@@ -18,6 +18,9 @@ const check = (name: string, dir: string): string | null =>
   (CHECKS[name] ?? ((): string => 'no such check'))(dir)
 const json = JSON.stringify
 const scripts = (s: Record<string, string>): string => json({ scripts: s }, null, 2)
+const SCAN = 'gitleaks git --pre-commit --staged --redact'
+const hooks = (pre: string, push: string): string =>
+  `pre-commit:\n  jobs:\n    - run: ${pre}\npre-push:\n  jobs:\n    - run: ${push}\n`
 
 test('tsc without -b fails only against a solution-style tsconfig', () => {
   const solution = json({ files: [], references: [{ path: 'a' }] })
@@ -60,3 +63,27 @@ test('biome check needs --error-on-warnings unless it writes', () => {
     ),
   ).toBeNull()
 })
+
+test('hooks need a staged scan, a pre-push gate and a gitleaks config', () => {
+  const bad = repo({ 'lefthook.yml': hooks('gitleaks dir .', 'bun test') })
+  expect(check('hooks-staged-scan', bad)).not.toBeNull()
+  expect(check('hooks-pre-push-gate', bad)).not.toBeNull()
+  expect(check('gitleaks-config', bad)).not.toBeNull()
+  for (const push of [
+    'gate',
+    'env -u GIT_DIR gate',
+    'bun run gate',
+    'bun run check',
+    'scripts/push.sh',
+  ]) {
+    const good = repo({
+      'lefthook.yml': hooks(SCAN, push),
+      '.gitleaks.toml': '',
+      'package.json': scripts({ check: 'gate' }),
+      'scripts/push.sh': 'exec gate\n',
+    })
+    expect(check('hooks-pre-push-gate', good), push).toBeNull()
+    expect(check('hooks-staged-scan', good)).toBeNull()
+    expect(check('gitleaks-config', good)).toBeNull()
+  }
+}, 60_000)

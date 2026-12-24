@@ -6,17 +6,14 @@ used-by: Rethunk-Tech/canon
 
 ### canon patterns-gitleaks-00001
 
-**Rule.** A repository's `.gitleaks.toml` allowlists
-generated trees. The paths are the `gitleaks/.gitleaks.toml` artifact beside this file. A
-repository adds rules or allowlists of its own beneath them and removes none. The scan runs
-from the repository root (`gitleaks dir .`, `gitleaks git`): a path allowlist matches the
-path as given.
+**Rule.** A repository whose lefthook config runs gitleaks tracks a `.gitleaks.toml` that allowlists generated trees. The paths are the `gitleaks/.gitleaks.toml` artifact beside this file. A repository adds rules or allowlists of its own beneath them and removes none. The scan runs from the repository root (`gitleaks dir .`, `gitleaks git`): a path allowlist matches the path as given.
 **Why.** `gitleaks dir` scans every file under the directory, ignored or not, so generated
 trees spend the scan on code nobody authored. The artifact names each output, and `build/` is not one: it is
 commonly tracked packaging source, so a blanket skip would hide real secrets.
 **Instead of.** Passing `--no-git` and a path list on every invocation, which each caller
 must remember, or leaving the scan to read the trees and be skipped for being slow.
 key: .gitleaks.toml#allowlists
+check: gitleaks-config
 severity: recommended
 
 ### canon patterns-gitleaks-00002
