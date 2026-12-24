@@ -105,6 +105,33 @@ describe('cli usage', () => {
   })
 })
 
+describe('cli verify of a directory inside a repository', () => {
+  const cargo = '[package]\nname = "x"\nversion = "0.1.0"\nedition = "2024"\n'
+  const tree = { 'Cargo.toml': cargo, 'fuzz/Cargo.toml': cargo, 'vendor/x/Cargo.toml': cargo }
+
+  test("a nested project is not asked for the repository's own files", () => {
+    const dir = trackedRepo(tree)
+    expect(runCanon(['verify', dir]).stdout).toContain('patterns-hooks-00001')
+    const nested = runCanon(['verify', join(dir, 'fuzz')]).stdout
+    expect(nested).toContain('file(s) bound')
+    expect(nested).not.toContain('patterns-hooks-00001')
+  })
+
+  test('the root canon.toml covers it: a deviation holds and an exclusion exempts', () => {
+    const dir = trackedRepo({ ...tree, 'canon.toml': 'exclude = ["vendor"]\n' })
+    const { status, stdout } = runCanon(['verify', join(dir, 'vendor/x')])
+    expect(stdout).toContain('exempt')
+    expect(status).toBe(0)
+  })
+
+  test('an untracked directory is still judged on its own', () => {
+    const dir = trackedRepo(tree)
+    mkdirSync(join(dir, 'tmp/new'), { recursive: true })
+    writeFileSync(join(dir, 'tmp/new/Cargo.toml'), cargo)
+    expect(runCanon(['verify', join(dir, 'tmp/new')]).stdout).toContain('patterns-hooks-00001')
+  })
+})
+
 describe('cli detect --repo', () => {
   test('detects the repository --repo names, not the working directory', () => {
     const dir = trackedRepo({ 'package.json': '{"name":"detect-repo-flag"}' })

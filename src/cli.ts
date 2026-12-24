@@ -4,7 +4,14 @@ import { join, relative, resolve } from 'node:path'
 import process from 'node:process'
 import pkg from '../package.json' with { type: 'json' }
 import { staleRootWarnings } from './declared.ts'
-import { applyOverlays, exemption, languageManifests, projectRoots } from './detect.ts'
+import {
+  applyOverlays,
+  enclosingCheckout,
+  exemption,
+  languageManifests,
+  projectRoots,
+  projectsUnder,
+} from './detect.ts'
 import { runDiff } from './diff.ts'
 import { formatJson } from './jsonc.ts'
 import { lintTree } from './lint.ts'
@@ -110,14 +117,19 @@ export function cmdVerify(args: string[]): number {
     return fail(`${missing}: not a directory`, bools.has('--json'), 2)
   }
   try {
-    for (const checkout of repos.map((r) => resolve(r))) {
-      const reason = exemption(checkout)
+    for (const dir of repos.map((r) => resolve(r))) {
+      const checkout = enclosingCheckout(dir)
+      const reason = exemption(dir) ?? exemption(checkout)
       if (reason !== null) {
-        exempt.push({ repo: checkout, exempt: reason })
+        exempt.push({ repo: dir, exempt: reason })
         continue
       }
       const { files } = treeFor(checkout)
-      const roots = projectRoots(checkout)
+      const roots = projectsUnder(dir, checkout)
+      if (roots.length === 0 && dir !== checkout) {
+        exempt.push({ repo: dir, exempt: `excluded by ${join(checkout, 'canon.toml')}` })
+        continue
+      }
       const matched = new Set<string>()
       const reports = roots.map((repo) => verifyRepo(repo, files, checkout, matched))
       reports.forEach((report, i) => {
@@ -125,7 +137,7 @@ export function cmdVerify(args: string[]): number {
         worst = Math.max(worst, absorb(report))
       })
       // No project sits at the checkout, so none of them judges the root canon.toml.
-      if (!roots.includes(checkout)) {
+      if (dir === checkout && !roots.includes(checkout)) {
         reports[0]?.warnings.push(...staleRootWarnings(files, checkout, matched))
       }
     }

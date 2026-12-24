@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - `canon verify` takes a nested project's MSBuild properties from the nearest `Directory.Build.props` above it.
+- `canon verify` on a directory inside a repository judges it as part of that repository: it no longer asks a nested project for its own `lefthook.yml`, and the root `canon.toml` applies to it.
 
 ## [0.3.0] - 2026-12-24
 

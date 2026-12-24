@@ -521,6 +521,34 @@ export function exemption(dir: string): string | null {
 }
 
 /**
+ * The git checkout that tracks `dir`, so a project named on its own is judged as part of its
+ * repository; `dir` itself when no checkout tracks it.
+ */
+export function enclosingCheckout(dir: string): string {
+  const git = (...args: string[]) =>
+    Bun.spawnSync(['git', '-C', dir, ...args], { stdout: 'pipe', stderr: 'ignore' })
+  const up = git('rev-parse', '--show-cdup')
+  const cdup = up.stdout.toString().trim()
+  if (up.exitCode !== 0 || cdup === '' || git('ls-files', '-z').stdout.length === 0) {
+    return dir
+  }
+  return join(dir, cdup, '.')
+}
+
+/** The projects at or under `dir`, a directory of `checkout`; none when canon.toml excludes it. */
+export function projectsUnder(dir: string, checkout: string): string[] {
+  if (dir === checkout) {
+    return projectRoots(checkout)
+  }
+  const path = relative(checkout, dir)
+  if ([...excludedProjects(checkout)].some((e) => path === e || path.startsWith(`${e}/`))) {
+    return []
+  }
+  const found = projectRoots(checkout).filter((r) => r === dir || r.startsWith(`${dir}/`))
+  return found.length > 0 ? found : [dir]
+}
+
+/**
  * Projects the root `canon.toml` names under `exclude`: code in the repository that it does
  * not own, such as a vendored third-party service, which canon has no standing to judge.
  */
