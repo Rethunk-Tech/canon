@@ -30,7 +30,8 @@ failure has two places to hide; Turbopack's memory eviction is already on by def
 is not something to configure away.
 **Instead of.** Keeping a webpack hook "just in case", or a redundant `--turbopack` flag
 that implies the default is in question.
-severity: recommended
+check: next-turbopack-only
+severity: required
 
 ### canon ts-next-00003
 
@@ -152,7 +153,8 @@ severity: recommended
 `next experimental-analyze` inspects the Turbopack module graph.
 **Why.** The hook flag does nothing, so keeping it implies a switch that does not exist; the plugin analyses a webpack build, and this config has none (ts-next-00002).
 **Instead of.** Setting the flag or the plugin.
-severity: recommended
+check: next-no-dead-config
+severity: required
 
 ### canon ts-next-00015
 
@@ -176,12 +178,12 @@ severity: recommended
 
 ### canon ts-next-00017
 
-**Rule.** `next-env.d.ts` is listed in `.gitignore`, and the typecheck script generates it
-first: `"typecheck": "next typegen && tsc -b --noEmit --pretty false"`.
+**Rule.** `next-env.d.ts` is untracked and listed in `.gitignore`, and a typecheck script that runs `tsc` runs `next typegen` first (patterns-ci-gate-00003): `"typecheck": "next typegen && tsc -b --noEmit --pretty false"`.
 **Why.** The file is generated, and `next dev` and `next build` write different route-type paths into it, so a tracked copy flips. A clean checkout has none, so without `next typegen` the typecheck lacks Next's ambient and route types: a static image import fails TS2307 in CI while a local run passes on a leftover file.
 **Instead of.** Committing `next-env.d.ts`, or running `next build` just to produce it
 before typechecking.
-severity: recommended
+check: next-typegen
+severity: required
 
 ### canon ts-next-00018
 
@@ -189,7 +191,8 @@ severity: recommended
 **Why.** It runs on the Node.js runtime.
 **Instead of.** Keeping `middleware.ts` or a `middleware` export, which survive only as a
 deprecated path for the Edge runtime.
-severity: recommended
+check: next-proxy
+severity: required
 
 ### canon ts-next-00019
 

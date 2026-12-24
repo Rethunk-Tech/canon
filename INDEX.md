@@ -180,7 +180,7 @@ line is a summary; the entry holds the rest.
 - `ts-mui-material-00001` recommended [ts/@mui/material.md](ts/@mui/material.md) — The theme honours `prefers-reduced-motion: reduce` in two places: its `transitions` (`create` returns `'none'` and every duration is 0) and a `MuiCssBaseline` rule that cuts CSS animation and transition durations to near zero, with ripples off.
 - `ts-mui-material-00002` recommended [ts/@mui/material.md](ts/@mui/material.md) — Under `(pointer: coarse)` every `MuiButtonBase` (Switch's inner base excepted) and every `MuiInputBase` is at least 44×44 CSS px; with a fine pointer, at least 24×24.
 - `ts-next-00001` required [ts/next.md](ts/next.md) — `cacheComponents` is never enabled, and Partial Prerendering is not adopted, including when a project asks for it by name. `revalidateTag` and `revalidatePath` work without it.
-- `ts-next-00002` recommended [ts/next.md](ts/next.md) — Next dev and build run on Turbopack alone: the config carries no `webpack` hook, scripts carry no `--webpack`, and no script passes `--turbopack`, which is the default. An opt-out is allowed only with a current, reproduced Turbopack bug cited beside it.
+- `ts-next-00002` required [ts/next.md](ts/next.md) — Next dev and build run on Turbopack alone: the config carries no `webpack` hook, scripts carry no `--webpack`, and no script passes `--turbopack`, which is the default. An opt-out is allowed only with a current, reproduced Turbopack bug cited beside it.
 - `ts-next-00003` recommended [ts/next.md](ts/next.md) — `turbopack.root` is pinned to the directory the app is built from: the repository root for a single package, the workspace root for an app inside a workspace.
 - `ts-next-00004` required [ts/next.md](ts/next.md) — `agentRules` is `false`.
 - `ts-next-00005` recommended [ts/next.md](ts/next.md) — `poweredByHeader` is `false`.
@@ -192,11 +192,11 @@ line is a summary; the entry holds the rest.
 - `ts-next-00011` recommended [ts/next.md](ts/next.md) — `experimental.turbopackFileSystemCacheForDev` is `true`.
 - `ts-next-00012` required [ts/next.md](ts/next.md) — `experimental.typedEnv` is `true`.
 - `ts-next-00013` recommended [ts/next.md](ts/next.md) — A redirect, rewrite or response header that does not depend on the request is declared in `next.config.ts` (`redirects`, `rewrites`, `headers`); `proxy.ts` holds only logic that reads the request.
-- `ts-next-00014` recommended [ts/next.md](ts/next.md) — The config carries no `experimental.instrumentationHook` and no `@next/bundle-analyzer` plugin; `instrumentation.ts` is picked up by convention and `next experimental-analyze` inspects the Turbopack module graph.
+- `ts-next-00014` required [ts/next.md](ts/next.md) — The config carries no `experimental.instrumentationHook` and no `@next/bundle-analyzer` plugin; `instrumentation.ts` is picked up by convention and `next experimental-analyze` inspects the Turbopack module graph.
 - `ts-next-00015` recommended [ts/next.md](ts/next.md) — `compilationMode` and `panicThreshold` stay at their defaults; a single component that miscompiles opts out with a `'use no memo'` directive.
 - `ts-next-00016` recommended [ts/next.md](ts/next.md) — CI persists `.next/cache` between runs.
-- `ts-next-00017` recommended [ts/next.md](ts/next.md) — `next-env.d.ts` is listed in `.gitignore`, and the typecheck script generates it first: `"typecheck": "next typegen && tsc -b --noEmit --pretty false"`.
-- `ts-next-00018` recommended [ts/next.md](ts/next.md) — The request hook is `proxy.ts`, exporting a function named `proxy`.
+- `ts-next-00017` required [ts/next.md](ts/next.md) — `next-env.d.ts` is untracked and listed in `.gitignore`, and a typecheck script that runs `tsc` runs `next typegen` first (patterns-ci-gate-00003): `"typecheck": "next typegen && tsc -b --noEmit --pretty false"`.
+- `ts-next-00018` required [ts/next.md](ts/next.md) — The request hook is `proxy.ts`, exporting a function named `proxy`.
 - `ts-next-00019` recommended [ts/next.md](ts/next.md) — A `layout.tsx`, a `page.tsx` and any frame every layout renders stay Server Components. `'use client'` goes only on the leaf that needs the browser (`usePathname`, `useState`, a media query), extracted from the frame.
 - `ts-next-00020` recommended [ts/next.md](ts/next.md) — A client component imports only types from a module that touches server-only APIs (`next/headers`, a database query). A value the browser needs lives in a browser-safe module of its own.
 - `ts-next-00021` recommended [ts/next.md](ts/next.md) — Props passed from a Server Component to a Client Component are plain data. A class instance, such as a zod schema, is rebuilt on the client side.

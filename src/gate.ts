@@ -19,6 +19,7 @@ import {
 } from './headers.ts'
 import { HOOK_CHECKS } from './hooks.ts'
 import { isPlainObject, parseConfig } from './jsonc.ts'
+import { NEXT_CHECKS } from './nextrules.ts'
 import { PACKAGE_CHECKS } from './packages.ts'
 import { reqNames } from './pyreq.ts'
 import { SHARED_SCRIPTS, sharedScriptDrift } from './sharedscripts.ts'
@@ -280,6 +281,7 @@ export const CHECKS: Record<string, ((dir: string) => string | null) | undefined
   'changelog-unreleased': changelogUnreleased,
   'no-dependabot-config': noDependabotConfig,
   ...SUPPRESSION_CHECKS,
+  ...NEXT_CHECKS,
   ...TOOLCHAIN_CHECKS,
   ...PACKAGE_CHECKS,
   ...HOOK_CHECKS,
