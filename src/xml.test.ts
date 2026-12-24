@@ -68,7 +68,7 @@ describe('verify of a .NET build file', () => {
       }
       Bun.spawnSync(['git', 'init', '-q', dir])
       Bun.spawnSync(['git', '-C', dir, 'add', '.'])
-      return verifyRepo(join(dir, at), real)
+      return verifyRepo(join(dir, at), real, dir)
         .deviations.filter((d) => d.id === 'dotnet-build-00001')
         .map((d) => d.detail)
     } finally {
