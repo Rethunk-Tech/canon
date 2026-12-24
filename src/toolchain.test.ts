@@ -87,3 +87,31 @@ test('hooks need a staged scan, a pre-push gate and a gitleaks config', () => {
     expect(check('gitleaks-config', good)).toBeNull()
   }
 }, 60_000)
+
+test('banned packages, uuid, lockfiles and Vercel', () => {
+  // Spelled apart so canon's own verify does not read the fixture as an environment read.
+  const env = ['process.env', 'VERCEL_URL'].join('.')
+  const bad = repo({
+    'package.json': json({ dependencies: { moment: '1', uuid: '1', '@vercel/og': '1' } }),
+    'a.ts': `import { v4 as id } from 'uuid'\nconst u = ${env}\n`,
+    'yarn.lock': '',
+  })
+  for (const name of ['no-abandoned-packages', 'uuid-v4-only', 'bun-lockfile-only']) {
+    expect(check(name, bad), name).not.toBeNull()
+  }
+  expect(check('no-vercel', bad)).toContain('a.ts:2')
+  const good = repo({
+    'package.json': json({ dependencies: { uuid: '1' } }),
+    'a.ts': `import { v4, v7 } from 'uuid'\n// ${env} is https://vercel.com\nconst s = 'VERCEL_URL is unset'\n`,
+    'bun.lock': '',
+  })
+  for (const name of [
+    'no-abandoned-packages',
+    'uuid-v4-only',
+    'bun-lockfile-only',
+    'no-vercel',
+    'no-jest',
+  ]) {
+    expect(check(name, good), name).toBeNull()
+  }
+})

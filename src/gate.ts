@@ -19,6 +19,7 @@ import {
 } from './headers.ts'
 import { HOOK_CHECKS } from './hooks.ts'
 import { isPlainObject, parseConfig } from './jsonc.ts'
+import { PACKAGE_CHECKS } from './packages.ts'
 import { reqNames } from './pyreq.ts'
 import { SHARED_SCRIPTS, sharedScriptDrift } from './sharedscripts.ts'
 import { SUPPRESSION_CHECKS } from './suppressions.ts'
@@ -247,6 +248,7 @@ export const CHECKOUT_CHECKS: ReadonlySet<string> = new Set([
   'no-dependabot-config',
   ...Object.keys(SUPPRESSION_CHECKS),
   ...Object.keys(TOOLCHAIN_CHECKS),
+  ...Object.keys(PACKAGE_CHECKS),
   ...Object.keys(HOOK_CHECKS),
   ...SHARED_SCRIPTS.map((name) => `shared-script-${name}`),
 ])
@@ -279,6 +281,7 @@ export const CHECKS: Record<string, ((dir: string) => string | null) | undefined
   'no-dependabot-config': noDependabotConfig,
   ...SUPPRESSION_CHECKS,
   ...TOOLCHAIN_CHECKS,
+  ...PACKAGE_CHECKS,
   ...HOOK_CHECKS,
   ...Object.fromEntries(
     SHARED_SCRIPTS.map((name) => [

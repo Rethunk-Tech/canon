@@ -7,6 +7,7 @@
 - `canon verify` fails a `biome check` or `biome ci` script without `--error-on-warnings`.
 - `canon verify` checks the lefthook staged gitleaks scan, the pre-push gate and a tracked `.gitleaks.toml`.
 - `dependency-review.yml` and `scorecard.yml` artifacts, and `shared/actionlint`.
+- `canon verify` checks banned packages, a foreign lockfile and Vercel config (new `ts-patterns-dependencies` and `patterns-deploy` entries).
 
 ## [0.2.0] - 2026-12-19
 
