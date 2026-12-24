@@ -11,6 +11,7 @@ import {
   workflowTimeouts,
 } from './ci.ts'
 import { detectContexts } from './detect.ts'
+import { AGENT_DOC_CHECKS } from './docs-agents.ts'
 import { TODO_CHECKS } from './docs-todo.ts'
 import {
   securityHeadersCsp,
@@ -243,6 +244,7 @@ export const CHECKOUT_CHECKS: ReadonlySet<string> = new Set([
   ...[...WORKFLOW_CHECKS].filter((name) => name !== 'next-cache-persisted'),
   'changelog-unreleased',
   'no-dependabot-config',
+  ...Object.keys(AGENT_DOC_CHECKS),
   ...Object.keys(TODO_CHECKS),
   ...SHARED_SCRIPTS.map((name) => `shared-script-${name}`),
 ])
@@ -273,6 +275,7 @@ export const CHECKS: Record<string, ((dir: string) => string | null) | undefined
   'security-headers-pinning': securityHeadersPinning,
   'changelog-unreleased': changelogUnreleased,
   'no-dependabot-config': noDependabotConfig,
+  ...AGENT_DOC_CHECKS,
   ...TODO_CHECKS,
   ...Object.fromEntries(
     SHARED_SCRIPTS.map((name) => [

@@ -1,5 +1,5 @@
 import { afterAll, expect, test } from 'bun:test'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { CHECKS } from './gate.ts'
@@ -11,11 +11,14 @@ afterAll(() => {
   }
 })
 
-function repo(files: Record<string, string>): string {
+function repo(files: Record<string, string>, links: string[] = []): string {
   const dir = mkdtempSync(join(tmpdir(), 'canon-docs-'))
   dirs.push(dir)
   for (const [path, text] of Object.entries(files)) {
     writeFileSync(join(dir, path), text)
+  }
+  for (const path of links) {
+    symlinkSync('AGENTS.md', join(dir, path))
   }
   for (const args of [
     ['init', '-q'],
@@ -30,6 +33,14 @@ const run = (name: string, dir: string): string | null => {
   const check = CHECKS[name]
   return check === undefined ? 'missing' : check(dir)
 }
+
+test('agent-docs wants CLAUDE.md linked and no other agent file', () => {
+  expect(run('agent-docs', repo({ 'AGENTS.md': 'a' }, ['CLAUDE.md']))).toBeNull()
+  expect(run('agent-docs', repo({ 'CLAUDE.md': 'a' }))).toBeNull()
+  const bad = run('agent-docs', repo({ 'AGENTS.md': 'a', 'CLAUDE.md': 'a', 'GEMINI.md': 'a' }))
+  expect(bad).toContain('CLAUDE.md:1 is not a symlink')
+  expect(bad).toContain('GEMINI.md:1')
+})
 
 const ENTRY =
   '## A problem\n\n````md\n## not a heading\n````\n\n### Read\n### Traps\n### Acceptance\n'
