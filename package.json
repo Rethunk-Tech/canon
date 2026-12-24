@@ -24,6 +24,7 @@
     "!src/headers.fixtures",
     "!src/ci.fixtures",
     "!src/test-verify.ts",
+    "!src/test-repo.ts",
     "ts",
     "go",
     "python",

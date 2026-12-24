@@ -20,6 +20,7 @@ import {
 import { isPlainObject, parseConfig } from './jsonc.ts'
 import { reqNames } from './pyreq.ts'
 import { SHARED_SCRIPTS, sharedScriptDrift } from './sharedscripts.ts'
+import { SUPPRESSION_CHECKS } from './suppressions.ts'
 import { CLOSERS, OPENERS, tokenize } from './tstokens.ts'
 import { workspaceManifests } from './workspaces.ts'
 
@@ -242,6 +243,7 @@ export const CHECKOUT_CHECKS: ReadonlySet<string> = new Set([
   ...[...WORKFLOW_CHECKS].filter((name) => name !== 'next-cache-persisted'),
   'changelog-unreleased',
   'no-dependabot-config',
+  ...Object.keys(SUPPRESSION_CHECKS),
   ...SHARED_SCRIPTS.map((name) => `shared-script-${name}`),
 ])
 
@@ -271,6 +273,7 @@ export const CHECKS: Record<string, ((dir: string) => string | null) | undefined
   'security-headers-pinning': securityHeadersPinning,
   'changelog-unreleased': changelogUnreleased,
   'no-dependabot-config': noDependabotConfig,
+  ...SUPPRESSION_CHECKS,
   ...Object.fromEntries(
     SHARED_SCRIPTS.map((name) => [
       `shared-script-${name}`,

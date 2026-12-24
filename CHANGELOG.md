@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- `canon verify` fails an inline suppression that names no rule or gives no reason.
+
 ## [0.2.0] - 2026-12-19
 
 - **Breaking:** Biome artifacts other than the base carry only their own delta and no `extends`; a consumer lists the base first and the rest in any order.

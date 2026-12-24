@@ -17,4 +17,5 @@ each site hides that from the one place that can fix it.
 **Instead of.** Banning suppressions, which makes a rare true exception unwritable and
 moves it to a file-wide or repository-wide `off`; or a bare suppression, which silences
 every rule on the line.
+check: suppression-reasoned
 severity: recommended
