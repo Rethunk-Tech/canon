@@ -28,3 +28,23 @@ export function tracked(dir: string): Tracked[] {
   lists.set(dir, files)
   return files
 }
+
+const FENCE = /^\s*(`{3,}|~{3,})/u
+const NEWLINE = /\r?\n/u
+
+/** A Markdown text's lines, with fenced blocks blanked so nothing inside one reads as markup. */
+export function prose(text: string): string[] {
+  let fence: string | undefined
+  return text.split(NEWLINE).map((line) => {
+    const mark = FENCE.exec(line)?.[1]
+    const inside = fence !== undefined
+    if (mark !== undefined) {
+      if (fence === undefined) {
+        fence = mark
+      } else if (mark.startsWith(fence)) {
+        fence = undefined
+      }
+    }
+    return inside || mark !== undefined ? '' : line
+  })
+}

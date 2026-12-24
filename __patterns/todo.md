@@ -20,13 +20,14 @@ from the others. The template lives once, in patterns-todo-00002.
 **Instead of.** Keeping the file with a commented-out template so patterns-todo-00002 has a
 shape to copy.
 check: todo-has-work
-severity: recommended
+severity: required
 
 ### canon patterns-todo-00002
 
 **Rule.** Every `##` section is an entry, written to be picked up cold, in the shape below,
 with its `### Read`, `### Traps` and `### Acceptance` sections. The one exception is a single
-`## Later` section, placed last, of one-line `- ` ideas that are not decided yet.
+`## Later` section, placed last, of ideas that are not decided yet: one `- ` bullet each, with
+no heading or sub-list of its own.
 
 ````markdown
 ## A sentence naming the problem, not the solution
@@ -81,4 +82,4 @@ it; without checkable acceptance lines "done" is a judgement.
 **Instead of.** A one-line bullet that names the work and leaves the design, the anchors
 and the finish line to whoever picks it up.
 check: todo-entry-shape
-severity: recommended
+severity: required

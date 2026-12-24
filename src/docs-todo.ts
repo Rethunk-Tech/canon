@@ -1,10 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { tracked } from './docs-tracked.ts'
+import { prose, tracked } from './docs-tracked.ts'
 
-const FENCE = /^\s*(`{3,}|~{3,})/u
-const NEWLINE = /\r?\n/u
 const SECTIONS = ['Read', 'Traps', 'Acceptance']
+
+/** A sub-heading or an indented list item. */
+const OWN_STRUCTURE = /^(?:#{3,}\s|\s+(?:[-*+]|\d+[.)])\s)/u
 
 type Line = { n: number; text: string }
 type Section = { title: string; n: number; body: Line[] }
@@ -12,21 +13,11 @@ type Section = { title: string; n: number; body: Line[] }
 /** The `##` sections of a Markdown text; a heading inside a fenced block is not one. */
 function sections(text: string): Section[] {
   const found: Section[] = []
-  let fence: string | undefined
-  for (const [i, line] of text.split(NEWLINE).entries()) {
-    const mark = FENCE.exec(line)?.[1]
-    if (mark !== undefined) {
-      if (fence === undefined) {
-        fence = mark
-      } else if (mark.startsWith(fence)) {
-        fence = undefined
-      }
-    }
-    if (fence === undefined && line.startsWith('## ')) {
+  for (const [i, line] of prose(text).entries()) {
+    if (line.startsWith('## ')) {
       found.push({ title: line.slice(3).trim(), n: i + 1, body: [] })
     } else {
-      // Fenced lines stay in the body without their `#`, so none reads as a heading.
-      found.at(-1)?.body.push({ n: i + 1, text: fence === undefined ? line : '' })
+      found.at(-1)?.body.push({ n: i + 1, text: line })
     }
   }
   return found
@@ -60,8 +51,10 @@ export function todoEntryShape(dir: string): string | null {
         problems.push(`${at} "## Later" is not last; move it to the end, and keep only one`)
       }
       for (const line of section.body) {
-        if (line.text.trim() !== '' && !line.text.startsWith('- ')) {
-          problems.push(`TODO.md:${line.n} is not a one-line "- " idea under "## Later"`)
+        if (OWN_STRUCTURE.test(line.text)) {
+          problems.push(
+            `TODO.md:${line.n} gives a Later item its own heading or sub-list; an idea is one bullet`,
+          )
         }
       }
       continue

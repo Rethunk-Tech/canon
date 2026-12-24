@@ -46,15 +46,15 @@ const ENTRY =
   '## A problem\n\n````md\n## not a heading\n````\n\n### Read\n### Traps\n### Acceptance\n'
 
 test('todo checks judge entries, the Later section and an empty file', () => {
-  const good = repo({ 'TODO.md': `# T\n\n${ENTRY}\n## Later\n\n- an idea\n` })
+  const good = repo({ 'TODO.md': `# T\n\n${ENTRY}\n## Later\n\n- an idea\n  wrapped\n` })
   expect(run('todo-entry-shape', good)).toBeNull()
   expect(run('todo-has-work', good)).toBeNull()
   expect(run('todo-has-work', repo({ 'TODO.md': '# T\n\n## Later\n' }))).toContain('delete')
   const bad = run(
     'todo-entry-shape',
-    repo({ 'TODO.md': '# T\n\n## Later\n\nprose\n\n## A problem\n\n### Read\n' }),
+    repo({ 'TODO.md': '# T\n\n## Later\n\n  - sub\n\n## A problem\n\n### Read\n' }),
   )
   expect(bad).toContain('TODO.md:3 "## Later" is not last')
-  expect(bad).toContain('TODO.md:5 is not')
+  expect(bad).toContain('TODO.md:5 gives')
   expect(bad).toContain('"### Traps", "### Acceptance"')
 })
