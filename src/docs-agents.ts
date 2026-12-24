@@ -1,6 +1,6 @@
 import { readlinkSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
-import { tracked } from './docs-tracked.ts'
+import { tracked } from './tracked.ts'
 
 const OTHER_AGENT_FILE = /(?:^|\/)(?:GEMINI\.md|\.cursorrules)$|(?:^|\/)\.cursor\/rules\//u
 const SYMLINK = '120000'

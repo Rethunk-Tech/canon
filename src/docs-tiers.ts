@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import { prose, tracked } from './docs-tracked.ts'
+import { prose, tracked } from './tracked.ts'
 
 const QUICK_START = /^(?:quick\s*start|getting\s*started)$/iu
 const H2 = /^##\s+(.+?)\s*$/u
@@ -41,9 +41,9 @@ type Finding = [category: string, at: string, fix: string]
 const report = (found: Finding[]): string | null =>
   found.length === 0 ? null : found.map(([c, at, fix]) => `${at} [${c}] ${fix}`).join('; ')
 
-/** The tiers bind a repository that documents itself and does not hold templates. */
+/** The tiers bind a repository that already has one beside its README and does not hold templates. */
 const bound = (dir: string): boolean =>
-  tracked(dir).some((f) => f.path === 'README.md' || f.path === 'AGENTS.md') && !holdsTemplates(dir)
+  tracked(dir).some((f) => f.path === 'HUMANS.md' || f.path === 'AGENTS.md') && !holdsTemplates(dir)
 
 export function docTiers(dir: string): string | null {
   if (!bound(dir)) {

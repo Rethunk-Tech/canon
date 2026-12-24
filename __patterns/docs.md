@@ -17,9 +17,9 @@ severity: required
 
 ### canon patterns-docs-00002
 
-**Rule.** A repository with a `README.md` or an `AGENTS.md` holds both and a `HUMANS.md`, and
-the README links to `HUMANS.md` and `AGENTS.md`. An organisation's `.github` and
-`.github-private` repositories hold templates and are not bound by this or the README rules below.
+**Rule.** A repository with an `AGENTS.md` or a `HUMANS.md` holds both and a `README.md` that
+links to them. This and the README rules below do not bind a repository with a README alone, nor
+an organisation's `.github` and `.github-private` repositories, which hold templates.
 **Why.** A reader looks for the run instructions and the internals in the same place in every
 repository.
 **Instead of.** One README that serves users, operators and contributors at once.

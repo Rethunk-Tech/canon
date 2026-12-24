@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { prose, tracked } from './docs-tracked.ts'
 import { isPlainObject } from './jsonc.ts'
+import { prose, tracked } from './tracked.ts'
 import { activeTreeRoot } from './tree.ts'
 
 const read = (dir: string, path: string): string =>
@@ -127,9 +127,9 @@ export function librarySharedFiles(dir: string): string | null {
   const language = isGo ? 'go' : 'ts'
   // npm drops some dotfiles from a package, so canon's copies carry no dot.
   const drifted = [
-    ['.editorconfig', `shared/library/${language}/editorconfig`],
-    ['.gitattributes', `shared/library/${language}/gitattributes`],
-    ['.github/pull_request_template.md', 'shared/library/pull_request_template.md'],
+    ['.editorconfig', `__patterns/library/${language}/editorconfig`],
+    ['.gitattributes', `__patterns/library/${language}/gitattributes`],
+    ['.github/pull_request_template.md', '__patterns/library/pull_request_template.txt'],
   ].filter(
     ([own = '', canon = '']) =>
       existsSync(join(dir, own)) && read(dir, own) !== read(activeTreeRoot(), canon),

@@ -54,7 +54,7 @@ severity: required
 ### canon patterns-library-00005
 
 **Rule.** A library's `.editorconfig`, `.gitattributes` and pull request template are canon's
-copies in `shared/library/`, one set for Go and one for TypeScript.
+copies in `__patterns/library/`, one set for Go and one for TypeScript.
 **Why.** They hold nothing about the module, so any difference is drift, and a missing LF pin
 breaks byte-exact fixtures on Windows.
 **Instead of.** A copy edited in one library.

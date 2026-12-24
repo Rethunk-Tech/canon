@@ -28,6 +28,7 @@ describe('next.config verification', () => {
   const verify = (config: Record<string, string>) => {
     const repo = trackedRepo({
       'package.json': JSON.stringify({ dependencies: { next: '16.3.0' } }),
+      '.gitignore': 'next-env.d.ts\n',
       ...config,
     })
     return verifyRepo(repo, loadTree(tree, ['ts']))

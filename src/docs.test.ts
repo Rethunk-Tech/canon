@@ -80,6 +80,8 @@ test('the README tier checks pass a split layout and name each category', () => 
     expect(`${run(name, bad)}`, name).toContain(part)
   }
   expect(run('doc-stale-ref', bad)).not.toContain('gone.md')
+  // A README alone is a repository that never took the tiers.
+  expect(run('doc-tiers', repo({ 'README.md': 'x' }))).toBeNull()
   const templates = join(repo({}), '.github')
   mkdirSync(templates)
   writeFileSync(join(templates, 'README.md'), 'x')

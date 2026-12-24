@@ -12,7 +12,7 @@
 - `canon verify` checks the shape of `TODO.md`, which may now end with a `## Later` section of undecided ideas.
 - `canon verify` checks that AGENTS.md is the only coding-agent file, with CLAUDE.md a symlink to it.
 - `canon verify` checks the README, HUMANS and AGENTS tiers, the README shape and dead relative links.
-- `canon verify` checks the files, tool pins and manifest of a Go or TypeScript library, and its generic files against canon's copies in `shared/library`.
+- `canon verify` checks the files, tool pins and manifest of a Go or TypeScript library, and its generic files against canon's copies in `__patterns/library`.
 
 ## [0.2.0] - 2026-12-19
 

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { prose, tracked } from './docs-tracked.ts'
+import { prose, tracked } from './tracked.ts'
 
 const SECTIONS = ['Read', 'Traps', 'Acceptance']
 

@@ -34,7 +34,7 @@ const run = (name: string, dir: string): string | null => {
 
 test("a library's generic files are canon's copies", () => {
   const go = { 'go.mod': 'module x/y\n', 'y.go': 'package y\n' }
-  const canon = readFileSync(join(import.meta.dir, '../shared/library/go/editorconfig'), 'utf8')
+  const canon = readFileSync(join(import.meta.dir, '../__patterns/library/go/editorconfig'), 'utf8')
   expect(run('library-shared-files', repo({ ...go, '.editorconfig': canon }))).toBeNull()
   expect(run('library-shared-files', repo({ ...go, '.editorconfig': `${canon}#` }))).toContain(
     '.editorconfig:1 differs',
