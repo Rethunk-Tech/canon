@@ -58,10 +58,13 @@ describe('lint of shipped MSBuild files', () => {
 
 describe('verify of a .NET build file', () => {
   const real = loadTree(join(import.meta.dir, '..'), ['dotnet'])
-  const found = (targets: string): string[] => {
+  const found = (targets: string, props?: string): string[] => {
     const dir = mkdtempSync(join(tmpdir(), 'canon-test-'))
     try {
       writeFileSync(join(dir, 'Directory.Build.targets'), targets)
+      if (props !== undefined) {
+        writeFileSync(join(dir, 'Directory.Build.props'), props)
+      }
       Bun.spawnSync(['git', 'init', '-q', dir])
       Bun.spawnSync(['git', '-C', dir, 'add', '.'])
       return verifyRepo(dir, real)
@@ -77,5 +80,11 @@ describe('verify of a .NET build file', () => {
       '<Project><PropertyGroup><RestorePackagesWithLockFile>true</RestorePackagesWithLockFile></PropertyGroup></Project>'
     expect(found(locked)).toEqual([])
     expect(found('<Project/>')).toEqual(['not set'])
+    expect(found('<Project/>', locked)).toEqual([])
+    const group = '<PropertyGroup><LangVersion>latest</LangVersion></PropertyGroup>'
+    expect(found(locked.replace('<Project>', `<Project>${group}`))).toEqual([])
+    expect(found(locked.replace('<PropertyGroup>', '<PropertyGroup Condition="x">'))).toEqual([
+      'not set',
+    ])
   })
 })

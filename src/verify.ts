@@ -392,8 +392,15 @@ export function verifyRepo(
   ])
 
   const configs = new Map<string, Program[]>()
+  const nested = projectRoots(checkout)
+  const leads = nested[0] === repo
   const configOf = (artifactName: string): Program[] => {
-    const found = configs.get(artifactName) ?? programsFor(repo, artifactName, checkout)
+    const found =
+      configs.get(artifactName) ??
+      // The checkout's workflows are judged once, not again for each project nested in it.
+      programsFor(repo, artifactName, checkout).filter(
+        (p) => leads || !p.label.startsWith('../') || !p.label.includes('.github/workflows/'),
+      )
     configs.set(artifactName, found)
     return found
   }
@@ -430,8 +437,6 @@ export function verifyRepo(
     )
 
   const tracked = trackedFiles(repo)
-  const nested = projectRoots(checkout)
-  const leads = nested[0] === repo
   const shared = {
     bound,
     configOf,

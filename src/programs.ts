@@ -232,6 +232,9 @@ export function resolveChain(
     if (basename(abs) === 'Cargo.toml') {
       self = inheritWorkspaceLints(self, abs, checkout)
     }
+    if (MSBUILD.includes(basename(abs))) {
+      self = msbuildProperties(self, dirname(abs))
+    }
   } catch (error) {
     if (error instanceof UnreadableConfig) {
       throw error
@@ -281,6 +284,22 @@ export function resolveChain(
 function extendsOf(config: Record<string, unknown>): string[] {
   const field = config.extends
   return (Array.isArray(field) ? field : [field]).filter((p): p is string => typeof p === 'string')
+}
+
+// In the order MSBuild imports them.
+const MSBUILD = ['Directory.Build.props', 'Directory.Build.targets']
+
+/** A project imports both files, and a later unconditional property group overrides an earlier one. */
+function msbuildProperties(self: Record<string, unknown>, dir: string): Record<string, unknown> {
+  const groups = MSBUILD.map((name) => join(dir, name))
+    .filter((path) => existsSync(path))
+    .flatMap((path) => {
+      const project = atPath(parseConfig(path, readFileSync(path, 'utf8')), 'Project')
+      return isPlainObject(project) ? [project.PropertyGroup].flat() : []
+    })
+    .filter((group) => isPlainObject(group) && group['@Condition'] === undefined)
+  const project = isPlainObject(self.Project) ? self.Project : {}
+  return { ...self, Project: { ...project, PropertyGroup: Object.assign({}, ...groups) } }
 }
 
 /** A crate with `[lints] workspace = true` takes the `[workspace.lints]` of the nearest ancestor manifest that has them. */

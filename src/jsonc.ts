@@ -156,6 +156,9 @@ export function spellings(name: string): string[] {
       name.replace(TS_SUFFIX, 'cjs'),
     ]
   }
+  if (name === 'Directory.Build.targets') {
+    return [name, 'Directory.Build.props']
+  }
   for (const [a, toA, b, toB] of SPELLING_PAIRS) {
     if (a.test(name)) {
       return [name, name.replace(a, toA)]
