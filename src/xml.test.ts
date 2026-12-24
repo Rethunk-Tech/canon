@@ -58,16 +58,17 @@ describe('lint of shipped MSBuild files', () => {
 
 describe('verify of a .NET build file', () => {
   const real = loadTree(join(import.meta.dir, '..'), ['dotnet'])
-  const found = (targets: string, props?: string): string[] => {
+  const found = (targets: string, props?: string, at = '.'): string[] => {
     const dir = mkdtempSync(join(tmpdir(), 'canon-test-'))
     try {
-      writeFileSync(join(dir, 'Directory.Build.targets'), targets)
+      mkdirSync(join(dir, at), { recursive: true })
+      writeFileSync(join(dir, at, 'Directory.Build.targets'), targets)
       if (props !== undefined) {
         writeFileSync(join(dir, 'Directory.Build.props'), props)
       }
       Bun.spawnSync(['git', 'init', '-q', dir])
       Bun.spawnSync(['git', '-C', dir, 'add', '.'])
-      return verifyRepo(dir, real)
+      return verifyRepo(join(dir, at), real)
         .deviations.filter((d) => d.id === 'dotnet-build-00001')
         .map((d) => d.detail)
     } finally {
@@ -81,6 +82,7 @@ describe('verify of a .NET build file', () => {
     expect(found(locked)).toEqual([])
     expect(found('<Project/>')).toEqual(['not set'])
     expect(found('<Project/>', locked)).toEqual([])
+    expect(found('<Project/>', locked, 'tests')).toEqual([])
     const group = '<PropertyGroup><LangVersion>latest</LangVersion></PropertyGroup>'
     expect(found(locked.replace('<Project>', `<Project>${group}`))).toEqual([])
     expect(found(locked.replace('<PropertyGroup>', '<PropertyGroup Condition="x">'))).toEqual([

@@ -233,7 +233,7 @@ export function resolveChain(
       self = inheritWorkspaceLints(self, abs, checkout)
     }
     if (MSBUILD.includes(basename(abs))) {
-      self = msbuildProperties(self, dirname(abs))
+      self = msbuildProperties(self, dirname(abs), checkout)
     }
   } catch (error) {
     if (error instanceof UnreadableConfig) {
@@ -289,10 +289,21 @@ function extendsOf(config: Record<string, unknown>): string[] {
 // In the order MSBuild imports them.
 const MSBUILD = ['Directory.Build.props', 'Directory.Build.targets']
 
-/** A project imports both files, and a later unconditional property group overrides an earlier one. */
-function msbuildProperties(self: Record<string, unknown>, dir: string): Record<string, unknown> {
-  const groups = MSBUILD.map((name) => join(dir, name))
-    .filter((path) => existsSync(path))
+/** A project imports the nearest of each file at or above it, and a later unconditional property group overrides an earlier one. */
+function msbuildProperties(
+  self: Record<string, unknown>,
+  from: string,
+  checkout: string,
+): Record<string, unknown> {
+  const nearest = (name: string, dir: string): string | null => {
+    const path = join(dir, name)
+    if (existsSync(path)) {
+      return path
+    }
+    return dir === resolve(checkout) || dir === dirname(dir) ? null : nearest(name, dirname(dir))
+  }
+  const groups = MSBUILD.map((name) => nearest(name, from))
+    .filter((path) => path !== null)
     .flatMap((path) => {
       const project = atPath(parseConfig(path, readFileSync(path, 'utf8')), 'Project')
       return isPlainObject(project) ? [project.PropertyGroup].flat() : []

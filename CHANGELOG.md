@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `canon verify` takes a nested project's MSBuild properties from the nearest `Directory.Build.props` above it.
+
 ## [0.3.0] - 2026-12-24
 
 - `canon verify` fails an inline suppression that names no rule or gives no reason.
