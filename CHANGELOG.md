@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
 - `canon verify` fails an inline suppression that names no rule or gives no reason.
 - `canon verify` fails `tsc` without `-b` against a solution-style tsconfig; other tsconfigs may use `--noEmit` or `-p`.
 - `canon verify` fails a `biome check` or `biome ci` script without `--error-on-warnings`.
