@@ -4,24 +4,29 @@ used-by: Rethunk-Tech/canon
 
 # TODO.md
 
-A repository's root `TODO.md` holds work that is decided but not built. `AGENTS.md` and
+A repository's root `TODO.md` holds work that is decided but not built,
+and under `## Later` the ideas not decided yet. `AGENTS.md` and
 `docs/` describe what exists; this file is the only place that describes what does not.
 
 ### canon patterns-todo-00001
 
-**Rule.** A repository holds a root `TODO.md` only while it has an open entry. The commit
-that closes the last entry deletes the file, and the commit that adds the first entry
-creates it, with no other content than the title, the one-paragraph preamble and the entry.
+**Rule.** A repository holds a root `TODO.md` only while it has an open entry or a Later
+item. The commit that removes the last one deletes the file, and the commit that adds the
+first creates it, with no other content than the title, the one-paragraph preamble and that
+entry or item.
 **Why.** An empty file, a "nothing is outstanding" line or a template kept in a comment as
 a mould reads as open work to every scan for it, and each kept copy of the template drifts
 from the others. The template lives once, in patterns-todo-00002.
 **Instead of.** Keeping the file with a commented-out template so patterns-todo-00002 has a
 shape to copy.
+check: todo-has-work
 severity: recommended
 
 ### canon patterns-todo-00002
 
-**Rule.** Every entry is written to be picked up cold and takes the shape below.
+**Rule.** Every `##` section is an entry, written to be picked up cold, in the shape below,
+with its `### Read`, `### Traps` and `### Acceptance` sections. The one exception is a single
+`## Later` section, placed last, of one-line `- ` ideas that are not decided yet.
 
 ````markdown
 ## A sentence naming the problem, not the solution
@@ -75,4 +80,5 @@ claiming something that stops being true is a defect the moment it lands.
 it; without checkable acceptance lines "done" is a judgement.
 **Instead of.** A one-line bullet that names the work and leaves the design, the anchors
 and the finish line to whoever picks it up.
+check: todo-entry-shape
 severity: recommended
