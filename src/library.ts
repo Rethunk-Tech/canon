@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { prose, tracked } from './docs-tracked.ts'
 import { isPlainObject } from './jsonc.ts'
+import { activeTreeRoot } from './tree.ts'
 
 const read = (dir: string, path: string): string =>
   existsSync(join(dir, path)) ? readFileSync(join(dir, path), 'utf8') : ''
@@ -117,6 +118,29 @@ export function goLibraryTools(dir: string): string | null {
     : `go.mod:1 pins no ${missing.join(', ')}; add each with "go get -tool" (tools.mod when it conflicts)`
 }
 
+/** Fails for each file a library holds that differs from canon's copy; `library-files` reports a missing one. */
+export function librarySharedFiles(dir: string): string | null {
+  const isGo = goLibrary(dir)
+  if (!isGo && tsManifest(dir) === undefined) {
+    return null
+  }
+  const language = isGo ? 'go' : 'ts'
+  // npm drops some dotfiles from a package, so canon's copies carry no dot.
+  const drifted = [
+    ['.editorconfig', `shared/library/${language}/editorconfig`],
+    ['.gitattributes', `shared/library/${language}/gitattributes`],
+    ['.github/pull_request_template.md', 'shared/library/pull_request_template.md'],
+  ].filter(
+    ([own = '', canon = '']) =>
+      existsSync(join(dir, own)) && read(dir, own) !== read(activeTreeRoot(), canon),
+  )
+  return drifted.length === 0
+    ? null
+    : drifted
+        .map(([own, canon]) => `${own}:1 differs from canon's ${canon}; copy it over`)
+        .join('; ')
+}
+
 const DIST_TYPES = /^\.\/dist\/(.+)\.d\.ts$/u
 
 /** A string may only re-export sources; an object pairs a `dist` script with its declarations. */
@@ -171,6 +195,7 @@ export function tsLibraryManifest(dir: string): string | null {
 export const LIBRARY_CHECKS: Record<string, (dir: string) => string | null> = {
   'library-files': libraryFiles,
   'library-scaffold-markers': libraryMarkers,
+  'library-shared-files': librarySharedFiles,
   'go-library-tools': goLibraryTools,
   'ts-library-manifest': tsLibraryManifest,
 }

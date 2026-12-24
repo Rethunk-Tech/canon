@@ -1,5 +1,5 @@
 import { afterAll, expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { CHECKS } from './gate.ts'
@@ -31,6 +31,16 @@ const run = (name: string, dir: string): string | null => {
   const check = CHECKS[name]
   return check === undefined ? 'missing' : check(dir)
 }
+
+test("a library's generic files are canon's copies", () => {
+  const go = { 'go.mod': 'module x/y\n', 'y.go': 'package y\n' }
+  const canon = readFileSync(join(import.meta.dir, '../shared/library/go/editorconfig'), 'utf8')
+  expect(run('library-shared-files', repo({ ...go, '.editorconfig': canon }))).toBeNull()
+  expect(run('library-shared-files', repo({ ...go, '.editorconfig': `${canon}#` }))).toContain(
+    '.editorconfig:1 differs',
+  )
+  expect(run('library-shared-files', repo({ '.editorconfig': 'x' }))).toBeNull()
+})
 
 test('a Go module is a library unless it has a command of its own', () => {
   const lib = repo({
