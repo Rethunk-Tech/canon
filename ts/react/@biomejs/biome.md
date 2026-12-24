@@ -1,7 +1,7 @@
 ---
 package: "@biomejs/biome"
 artifact: biome.jsonc
-floor: "2.6.11"
+floor: "2.6.12"
 used-by: Rethunk-Tech/mortar
 ---
 

@@ -12,6 +12,7 @@
 - `canon verify` checks the shape of `TODO.md`, which may now end with a `## Later` section of undecided ideas.
 - `canon verify` checks that AGENTS.md is the only coding-agent file, with CLAUDE.md a symlink to it.
 - `canon verify` checks the README, HUMANS and AGENTS tiers, the README shape and dead relative links.
+- The Biome artifacts and floors are for Biome 2.6.12.
 - `canon verify` reads MSBuild properties from `Directory.Build.props` as well as `.targets`, and judges a checkout's workflows once.
 - `canon verify` checks the files, tool pins and manifest of a Go or TypeScript library, and its generic files against canon's copies in `__patterns/library`.
 
