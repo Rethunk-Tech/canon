@@ -11,6 +11,9 @@ import {
   workflowTimeouts,
 } from './ci.ts'
 import { detectContexts } from './detect.ts'
+import { AGENT_DOC_CHECKS } from './docs-agents.ts'
+import { DOC_TIER_CHECKS } from './docs-tiers.ts'
+import { TODO_CHECKS } from './docs-todo.ts'
 import {
   securityHeadersCsp,
   securityHeadersCspDev,
@@ -21,6 +24,7 @@ import { HOOK_CHECKS } from './hooks.ts'
 import { isPlainObject, parseConfig } from './jsonc.ts'
 import { NEXT_CHECKS } from './nextrules.ts'
 import { PACKAGE_CHECKS } from './packages.ts'
+import { LIBRARY_CHECKS } from './library.ts'
 import { reqNames } from './pyreq.ts'
 import { SHARED_SCRIPTS, sharedScriptDrift } from './sharedscripts.ts'
 import { SUPPRESSION_CHECKS } from './suppressions.ts'
@@ -251,6 +255,10 @@ export const CHECKOUT_CHECKS: ReadonlySet<string> = new Set([
   ...Object.keys(TOOLCHAIN_CHECKS),
   ...Object.keys(PACKAGE_CHECKS),
   ...Object.keys(HOOK_CHECKS),
+  ...Object.keys(AGENT_DOC_CHECKS),
+  ...Object.keys(TODO_CHECKS),
+  ...Object.keys(DOC_TIER_CHECKS),
+  ...Object.keys(LIBRARY_CHECKS),
   ...SHARED_SCRIPTS.map((name) => `shared-script-${name}`),
 ])
 
@@ -285,6 +293,10 @@ export const CHECKS: Record<string, ((dir: string) => string | null) | undefined
   ...TOOLCHAIN_CHECKS,
   ...PACKAGE_CHECKS,
   ...HOOK_CHECKS,
+  ...AGENT_DOC_CHECKS,
+  ...TODO_CHECKS,
+  ...DOC_TIER_CHECKS,
+  ...LIBRARY_CHECKS,
   ...Object.fromEntries(
     SHARED_SCRIPTS.map((name) => [
       `shared-script-${name}`,

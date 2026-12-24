@@ -22,14 +22,7 @@ bun add -d @rethunk/canon
 bunx canon verify .
 ```
 
-In a checkout of this repository:
-
-```bash
-bun install
-bun src/cli.ts lint
-```
-
-Install, commands and verify steps are in [HUMANS.md](HUMANS.md).
+Install, commands and verify steps, here or in a checkout of canon, are in [HUMANS.md](HUMANS.md).
 
 ## Highlights
 
