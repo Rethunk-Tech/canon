@@ -27,13 +27,12 @@ severity: recommended
 
 ### canon patterns-ci-gate-00003
 
-**Rule.** The typecheck step of a TypeScript repository is `tsc -b --noEmit --pretty false`,
-and a solution-style `tsconfig.json` (`files: []` plus `references`) is only ever checked
-with `-b`.
-**Why.** Without `-b` a solution-style root checks nothing and exits 0. `--pretty false` keeps diagnostics one per line. A referenced project cannot disable emit (TS6310) and `-b` can pass clean until a change surfaces that error instead of the real type error, so a change to the step is probed by injecting a type error and confirming that exact diagnostic prints.
+**Rule.** A solution-style tsconfig (`files: []` plus `references`) is only ever typechecked with `tsc -b`. Any other tsconfig may use `tsc --noEmit` or `tsc -p <file>`.
+**Why.** Without `-b` a solution-style root checks nothing and exits 0. `--pretty false` keeps diagnostics one per line. A referenced project cannot disable emit (TS6310) and `-b` can pass clean until a change surfaces that error instead of the real type error, so a change to the typecheck step is probed by injecting a type error and confirming that exact diagnostic prints.
 **Instead of.** Passing a path to `tsc` (`tsc --noEmit .` errors with TS5112 because
 the `tsconfig.json` is then not loaded), or trusting the exit code alone.
-severity: recommended
+check: tsc-solution-build
+severity: required
 
 ### canon patterns-ci-gate-00004
 

@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - `canon verify` fails an inline suppression that names no rule or gives no reason.
+- `canon verify` fails `tsc` without `-b` against a solution-style tsconfig; other tsconfigs may use `--noEmit` or `-p`.
 
 ## [0.2.0] - 2026-12-19
 
