@@ -358,16 +358,38 @@ describe('entry checks', () => {
   )
 })
 
-describe('a workflow artifact binds the file GitHub reads', () => {
-  const settings = (): EntryFile => {
-    const files = loadTree(join(import.meta.dir, '..'), TREE_ROOTS)
-    const file = files.find((f) => f.path.endsWith('__patterns/repo-settings.md'))
-    if (file === undefined) {
-      throw new Error('canon tree has no repo-settings entry')
-    }
-    return file
+const settings = (): EntryFile => {
+  const files = loadTree(join(import.meta.dir, '..'), TREE_ROOTS)
+  const file = files.find((f) => f.path.endsWith('__patterns/repo-settings.md'))
+  if (file === undefined) {
+    throw new Error('canon tree has no repo-settings entry')
   }
+  return file
+}
 
+describe('a shared CI workflow artifact', () => {
+  test.each([
+    ['dependency-review.yml', '00004'],
+    ['scorecard.yml', '00005'],
+  ])('%s binds only a repository that holds it, whatever its action pins', (file, id) => {
+    const text = readFileSync(
+      join(import.meta.dir, '..', '__patterns', 'repo-settings', file),
+      'utf8',
+    )
+    const found = (files: Record<string, string>) =>
+      verifyRepo(trackedRepo(files), [settings()]).deviations.filter(
+        (d) => d.id === `patterns-repo-settings-${id}`,
+      )
+    const path = `.github/workflows/${file}`
+    expect(found({ 'package.json': '{}' })).toEqual([])
+    expect(found({ [path]: text.replace(/@[0-9a-f]{40}/gu, '@0000') })).toEqual([])
+    expect(
+      found({ [path]: text.replace('permissions: {}', 'permissions: write-all') }),
+    ).not.toEqual([])
+  })
+})
+
+describe('a workflow artifact binds the file GitHub reads', () => {
   /** Canon's CodeQL template, as a repository would hold it. */
   const template = (): string =>
     readFileSync(join(import.meta.dir, '..', '__patterns', 'repo-settings', 'codeql.yml'), 'utf8')

@@ -45,3 +45,11 @@ severity: recommended
 **Instead of.** Trusting gpg's exit status.
 check: shared-script-verify-sums.sh
 severity: recommended
+
+### canon patterns-shared-scripts-00006
+
+**Rule.** `actionlint` is canon's copy: the pinned release, fetched and checked through `pinned.sh` beside it.
+**Why.** A workflow linter from `PATH` is whatever version the machine has, and an unchecked cache runs whatever overwrote it.
+**Instead of.** A per-repository download script.
+check: shared-script-actionlint
+severity: recommended

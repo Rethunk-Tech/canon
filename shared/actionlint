@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+VERSION=1.7.12
+# shellcheck source=scripts/pinned.sh
+. "$(dirname "$0")/pinned.sh"
+pinned actionlint "$VERSION" 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8 \
+  "https://github.com/rhysd/actionlint/releases/download/v${VERSION}/actionlint_${VERSION}_linux_amd64.tar.gz" actionlint
+exec "$bin" "$@"

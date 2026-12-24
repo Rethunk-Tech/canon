@@ -31,3 +31,27 @@ severity: recommended
 **Instead of.** Dependabot version updates or automated security fixes.
 check: no-dependabot-config
 severity: required
+
+### canon patterns-repo-settings-00004
+
+**Rule.** A repository that reviews dependency changes does it with `.github/workflows/dependency-review.yml` as the artifact beside this file states it. Action pins are the repository's own.
+**Why.** A pull request is where a vulnerable or wrongly licensed dependency is cheapest to refuse.
+**Instead of.** Finding it in an audit after the merge.
+key: dependency-review.yml#name
+key: dependency-review.yml#on
+key: dependency-review.yml#concurrency
+key: dependency-review.yml#permissions
+key: dependency-review.yml#jobs
+severity: required
+
+### canon patterns-repo-settings-00005
+
+**Rule.** A repository that runs OpenSSF Scorecard does it with `.github/workflows/scorecard.yml` as the artifact beside this file states it. Action pins are the repository's own.
+**Why.** The signed result is what the public score reads, and a workflow that drifts stops publishing it.
+**Instead of.** A hand-edited copy in each repository.
+key: scorecard.yml#name
+key: scorecard.yml#on
+key: scorecard.yml#concurrency
+key: scorecard.yml#permissions
+key: scorecard.yml#jobs
+severity: recommended

@@ -5,6 +5,7 @@ import { activeTreeRoot } from './tree.ts'
 
 /** The scripts canon ships, by file name. A repository opts in by tracking a file of that name. */
 export const SHARED_SCRIPTS = [
+  'actionlint',
   'check-pack.ts',
   'check-package-coverage.sh',
   'erasable-bindings.ts',
