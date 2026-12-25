@@ -85,7 +85,8 @@ test('the README tier checks pass a split layout and name each category', () => 
     'README.md':
       '[ok](a.md#hello-world) [amp](a.md#theming--brand) [dup](a.md#hello-world-1) [id](a.md#explicit)\n[miss](a.md#nope)\n[tag](a.md#sized) [label](a.md#see-the-guide) [code](a.md#get-id) [line](src/a.ts#L3)\n',
     'src/a.ts': 'export {}\n',
-    'a.md': '# Hello, World\n# Theming & Brand\n# Hello, World\n<a id="explicit"></a>\n<h2 align="left" id="sized">Sized</h2>\n# See [the guide](b.md)\n# `get <id>`\n',
+    'a.md':
+      '# Hello, World\n# Theming & Brand\n# Hello, World\n<a id="explicit"></a>\n<h2 align="left" id="sized">Sized</h2>\n# See [the guide](b.md)\n# `get <id>`\n',
     'tests/x.md': '[n](../missing.md#gone)\n',
     'tests/fixtures/y.md': '[n](../a.md#gone)\n[n](../../a.md#gone)\n',
   })

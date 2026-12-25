@@ -239,6 +239,25 @@ function anchorsOf(text: string): Set<string> {
 const escapes = (from: string, target: string): boolean =>
   join(dirname(from), target).startsWith('..')
 
+/** What is wrong with the link `raw` in the Markdown file `path`, if anything. */
+function linkFault(dir: string, path: string, raw: string): string | undefined {
+  const target = raw.replace(AFTER_PATH, '')
+  if (target === '' || PLACEHOLDER.test(target) || escapes(path, target)) {
+    return
+  }
+  const dest = join(dir, dirname(path), decodeURI(target))
+  if (!existsSync(dest)) {
+    return `links "${target}", which does not exist`
+  }
+  const hash = FRAGMENT.exec(raw)?.[1]
+  if (!(hash && dest.endsWith('.md')) || FIXTURE.test(path)) {
+    return
+  }
+  return anchorsOf(readFileSync(dest, 'utf8')).has(decodeURI(hash))
+    ? undefined
+    : `links "${raw}", whose #${hash} does not exist`
+}
+
 export function docStaleRef(dir: string): string | null {
   const files = tracked(dir)
   const found: Finding[] = []
@@ -252,29 +271,9 @@ export function docStaleRef(dir: string): string | null {
     }
     for (const [i, line] of prose(readFileSync(full, 'utf8')).entries()) {
       for (const match of line.replace(CODE_SPAN, '').matchAll(LINK)) {
-        const raw = match[1] ?? ''
-        const target = raw.replace(AFTER_PATH, '')
-        const hash = FRAGMENT.exec(raw)?.[1]
-        if (target === '' || PLACEHOLDER.test(target) || escapes(path, target)) {
-          continue
-        }
-        const dest = join(dirname(full), decodeURI(target))
-        if (!existsSync(dest)) {
-          found.push(['stale-ref', `${path}:${i + 1}`, `links "${target}", which does not exist`])
-          continue
-        }
-        if (
-          hash !== undefined &&
-          hash !== '' &&
-          dest.endsWith('.md') &&
-          !FIXTURE.test(path) &&
-          !anchorsOf(readFileSync(dest, 'utf8')).has(decodeURI(hash))
-        ) {
-          found.push([
-            'stale-ref',
-            `${path}:${i + 1}`,
-            `links "${raw}", whose #${hash} does not exist`,
-          ])
+        const fault = linkFault(dir, path, match[1] ?? '')
+        if (fault !== undefined) {
+          found.push(['stale-ref', `${path}:${i + 1}`, fault])
         }
       }
     }

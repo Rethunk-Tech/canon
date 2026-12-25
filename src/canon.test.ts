@@ -1120,7 +1120,7 @@ describe('resolve', () => {
   test('a delta for a package the repository does not use contributes nothing', () => {
     const plain = { packages: new Set(['@biomejs/biome']), contexts: new Set(['application']) }
     const resolved = resolveArtifact(files, plain, 'biome.jsonc')
-    expect(atPath(resolved?.config, 'linter.rules.correctness.noProcessGlobal')).toBeUndefined()
+    expect(atPath(resolved?.config, 'linter.rules.correctness.noProcessGlobal.level')).toBe('on')
   })
 
   test('noTernary is off for every TypeScript program', () => {

@@ -35,15 +35,6 @@ the `tsconfig.json` is then not loaded), or trusting the exit code alone.
 check: tsc-solution-build
 severity: required
 
-### canon patterns-ci-gate-00010
-
-**Rule.** A script that writes with Biome runs `biome check --write`, not `biome format --write`.
-**Why.** `format --write` skips lint and import organization, so a format-only write leaves
-findings `check --write` would have fixed.
-**Instead of.** A format script beside a separate lint that nobody runs before commit.
-check: biome-check-write
-severity: required
-
 ### canon patterns-ci-gate-00004
 
 **Rule.** One failing check never stops the others. Either every check step sets
@@ -100,3 +91,12 @@ do not wait on a rejected request.
 **Instead of.** Expecting Supabase on loopback during the gate, or leaving `db.retry` on
 for `phase-production-build` against loopback or `.invalid` hosts.
 severity: recommended
+
+### canon patterns-ci-gate-00010
+
+**Rule.** A script that writes with Biome runs `biome check --write`, not `biome format --write`.
+**Why.** `format --write` skips lint and import organization, so a format-only write leaves
+findings `check --write` would have fixed.
+**Instead of.** A format script beside a separate lint that nobody runs before commit.
+check: biome-check-write
+severity: required
