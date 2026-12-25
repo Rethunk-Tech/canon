@@ -119,13 +119,20 @@ test('banned packages, uuid, lockfiles and Vercel', () => {
 test('Next rules', () => {
   const next = (run: string) =>
     json({ dependencies: { next: '16' }, scripts: { typecheck: run, build: 'next build' } })
-  const names = ['next-turbopack-only', 'next-no-dead-config', 'next-typegen', 'next-proxy']
+  const names = [
+    'next-turbopack-only',
+    'next-no-dead-config',
+    'next-typegen',
+    'next-proxy',
+    'next-font-local',
+  ]
   const bad = repo({
     'package.json': next('tsc -b'),
     'next.config.ts':
       'export default {\n  webpack: (c) => c,\n  experimental: { instrumentationHook: true },\n}\n',
     'next-env.d.ts': '',
     'src/middleware.ts': '',
+    'src/fonts.ts': "import { Inter } from 'next/font/google'\n",
   })
   for (const name of names) {
     expect(check(name, bad), name).not.toBeNull()
@@ -135,6 +142,7 @@ test('Next rules', () => {
     'next.config.ts': '// webpack: none\nexport default { turbopack: {} }\n',
     '.gitignore': 'next-env.d.ts\n',
     'src/proxy.ts': 'export function proxy() {}\n',
+    'src/fonts.ts': "import localFont from 'next/font/local'\n",
   })
   for (const name of names) {
     expect(check(name, good), name).toBeNull()

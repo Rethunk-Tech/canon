@@ -215,6 +215,7 @@ line is a summary; the entry holds the rest.
 - `ts-next-00022` recommended [ts/next.md](ts/next.md) — A layout that reads `cookies()`, `headers()` or uncached data wraps that access in its own `<Suspense>` boundary, or the fetch moves into `page.tsx`.
 - `ts-next-00023` recommended [ts/next.md](ts/next.md) — A `NEXT_PUBLIC_` variable holds only a public value known when the app is built. A value that differs per deployment, or a secret, stays server-side.
 - `ts-next-00024` required [ts/next.md](ts/next.md) — `experimental.agentUpgrade` is `false`.
+- `ts-next-00025` required [ts/next.md](ts/next.md) — Fonts are loaded with `next/font/local`. An import of `next/font/google` fails.
 - `ts-next-biomejs-biome-00001` required [ts/next/@biomejs/biome.md](ts/next/@biomejs/biome.md) — Files whose export shape the App Router dictates may use a default export, may give an element a literal `id`, and may export Next's own names beside their component (`metadata`, `generateMetadata`, `generateStaticParams`, the route segment config, the image-metadata fields): route segments, route handlers, the metadata and image conventions, `instrumentation.ts`, and anything under `pages/`.
 - `ts-next-biomejs-biome-00002` required [ts/next/@biomejs/biome.md](ts/next/@biomejs/biome.md) — `noImgElement` is on in a Next.js program, except in `og-image*.tsx` and under `emails/`.
 - `ts-next-biomejs-biome-00003` required [ts/next/@biomejs/biome.md](ts/next/@biomejs/biome.md) — A Next.js program may read the global `process`.

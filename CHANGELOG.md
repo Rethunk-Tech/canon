@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- `canon verify` fails an import of `next/font/google`; fonts are self-hosted with `next/font/local`.
 - Biome `noInferrableTypes`, `noProcessGlobal`, `noImplicitCoercions` and `noEqualsToNull` keep their level with `"fix": "none"` so their autofixes do not rewrite code.
 - `canon verify` takes a nested project's MSBuild properties from the nearest `Directory.Build.props` above it.
 - `canon verify` on a directory inside a repository judges it as part of that repository: it no longer asks a nested project for its own `lefthook.yml`, and the root `canon.toml` applies to it.

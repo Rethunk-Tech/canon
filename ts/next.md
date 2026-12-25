@@ -258,3 +258,12 @@ mid-task detour. Set it before the first `next dev`.
 build stop on a reminder.
 key: next.config.ts#experimental.agentUpgrade
 severity: required
+
+### canon ts-next-00025
+
+**Rule.** Fonts are loaded with `next/font/local`. An import of `next/font/google` fails.
+**Why.** Fleet fonts are self-hosted files; the Google loader fetches at build time and
+ties the app to a third-party origin.
+**Instead of.** `next/font/google` for a hosted family.
+check: next-font-local
+severity: required

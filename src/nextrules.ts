@@ -50,6 +50,28 @@ function failing(hits: string[], fix: string): string | null {
   return hits.length === 0 ? null : `${hits.join(', ')}: ${fix}`
 }
 
+const SCRIPT = /\.[cm]?[jt]sx?$/u
+const GOOGLE_FONT = /(?:from\s+|require\(\s*|import\(\s*)['"]next\/font\/google['"]/u
+
+function noGoogleFont(dir: string): string | null {
+  const files = ownFiles(dir)
+  const hits = apps(dir).flatMap(({ at }) => {
+    const own = files.filter((f) => at === '.' || f.startsWith(`${at}/`))
+    return own
+      .filter((f) => SCRIPT.test(f))
+      .flatMap((f) => {
+        const src = withoutComments(read(dir, f), 'js')
+        if (!src.includes('next/font/google')) {
+          return []
+        }
+        return src
+          .split('\n')
+          .flatMap((line, i) => (GOOGLE_FONT.test(line) ? [`${f}:${i + 1}`] : []))
+      })
+  })
+  return failing(hits, 'import from next/font/local; fonts are self-hosted')
+}
+
 const WEBPACK_HOOK = /(?:^|[{,]|\bconfig\.)\s*webpack\s*(?:[:(]|=(?!=)|,|$)/u
 const BUNDLER_FLAG = /\bnext\s+(?:dev|build)\b[^&|;]*\s--(?:webpack|turbopack|turbo)\b/u
 
@@ -136,4 +158,5 @@ export const NEXT_CHECKS: Record<string, Check> = {
   'next-no-dead-config': noDeadConfig,
   'next-typegen': typegen,
   'next-proxy': proxyNotMiddleware,
+  'next-font-local': noGoogleFont,
 }
