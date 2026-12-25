@@ -1,7 +1,7 @@
 import { afterAll, expect, test } from 'bun:test'
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { CHECKS } from './gate.ts'
 
 const dirs: string[] = []
@@ -15,6 +15,7 @@ function repo(files: Record<string, string>, links: string[] = []): string {
   const dir = mkdtempSync(join(tmpdir(), 'canon-docs-'))
   dirs.push(dir)
   for (const [path, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, path)), { recursive: true })
     writeFileSync(join(dir, path), text)
   }
   for (const path of links) {
@@ -80,6 +81,19 @@ test('the README tier checks pass a split layout and name each category', () => 
     expect(`${run(name, bad)}`, name).toContain(part)
   }
   expect(run('doc-stale-ref', bad)).not.toContain('gone.md')
+  const linked = repo({
+    'README.md':
+      '[ok](a.md#hello-world) [dup](a.md#hello-world-1) [id](a.md#explicit)\n[miss](a.md#nope)\n',
+    'a.md': '# Hello, World\n# Hello, World\n<a id="explicit"></a>\n',
+    'tests/x.md': '[n](../missing.md#gone)\n',
+    'fixtures/y.md': '[n](../missing.md#gone)\n',
+  })
+  const refs = run('doc-stale-ref', linked)
+  expect(refs).toContain('README.md:2')
+  expect(refs).toContain('#nope')
+  expect(refs).not.toContain('tests/')
+  expect(refs).not.toContain('fixtures/')
+  expect(refs).not.toContain('hello-world)')
   // A README alone is a repository that never took the tiers.
   expect(run('doc-tiers', repo({ 'README.md': 'x' }))).toBeNull()
   const templates = join(repo({}), '.github')

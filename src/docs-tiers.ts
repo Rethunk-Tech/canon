@@ -195,7 +195,43 @@ const LINK = /\]\((?![a-z][a-z0-9+.-]*:|[#/<])([^()\s]+)(?:\s+"[^"]*")?\)/giu
 /** A target a template or generator fills in. */
 const PLACEHOLDER = /[{}$*<>]/u
 const AFTER_PATH = /[#?].*$/u
+const FRAGMENT = /#([^?#]*)/u
+const HEADING = /^#{1,6}\s+(.+?)\s*#*\s*$/u
+const HTML_TAG = /<[^>]+>/gu
+const ANCHOR_ATTR = /<a\s+[^>]*(?:id|name)\s*=\s*["']([^"']+)["'][^>]*>/giu
+const PUNCT = /[^\p{L}\p{N}\p{M} _-]/gu
+const SKIP_MD = /(?:^|\/)(?:tests|fixtures)(?:\/|$)/u
 const NO_TESTS = /no automated test(?:s| suite)?/iu
+
+function githubSlug(title: string): string {
+  return title
+    .replace(HTML_TAG, '')
+    .toLowerCase()
+    .replace(PUNCT, '')
+    .trim()
+    .replace(/[ _]+/g, '-')
+}
+
+function anchorsOf(text: string): Set<string> {
+  const seen = new Map<string, number>()
+  const out = new Set<string>()
+  for (const line of prose(text)) {
+    const title = HEADING.exec(line)?.[1]
+    if (title !== undefined) {
+      const slug = githubSlug(title)
+      const n = seen.get(slug) ?? 0
+      seen.set(slug, n + 1)
+      out.add(n === 0 ? slug : `${slug}-${n}`)
+    }
+    for (const m of line.matchAll(ANCHOR_ATTR)) {
+      const id = m[1]
+      if (id !== undefined) {
+        out.add(id)
+      }
+    }
+  }
+  return out
+}
 
 /** True when the link from `from` leaves the repository: a forge path or a sibling checkout. */
 const escapes = (from: string, target: string): boolean =>
@@ -205,7 +241,7 @@ export function docStaleRef(dir: string): string | null {
   const files = tracked(dir)
   const found: Finding[] = []
   for (const { path, mode } of files) {
-    if (mode === '120000' || !path.endsWith('.md') || HISTORY.test(path)) {
+    if (mode === '120000' || !path.endsWith('.md') || HISTORY.test(path) || SKIP_MD.test(path)) {
       continue
     }
     const full = join(dir, path)
@@ -214,12 +250,27 @@ export function docStaleRef(dir: string): string | null {
     }
     for (const [i, line] of prose(readFileSync(full, 'utf8')).entries()) {
       for (const match of line.replace(CODE_SPAN, '').matchAll(LINK)) {
-        const target = (match[1] ?? '').replace(AFTER_PATH, '')
+        const raw = match[1] ?? ''
+        const target = raw.replace(AFTER_PATH, '')
+        const hash = FRAGMENT.exec(raw)?.[1]
         if (target === '' || PLACEHOLDER.test(target) || escapes(path, target)) {
           continue
         }
-        if (!existsSync(join(dirname(full), decodeURI(target)))) {
+        const dest = join(dirname(full), decodeURI(target))
+        if (!existsSync(dest)) {
           found.push(['stale-ref', `${path}:${i + 1}`, `links "${target}", which does not exist`])
+          continue
+        }
+        if (
+          hash !== undefined &&
+          hash !== '' &&
+          !anchorsOf(readFileSync(dest, 'utf8')).has(decodeURI(hash))
+        ) {
+          found.push([
+            'stale-ref',
+            `${path}:${i + 1}`,
+            `links "${raw}", whose #${hash} does not exist`,
+          ])
         }
       }
     }

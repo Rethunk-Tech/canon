@@ -57,8 +57,10 @@ severity: required
 
 ### canon patterns-docs-00006
 
-**Rule.** A relative link in a Markdown file names a file that exists, and `AGENTS.md` does not
-claim there are no tests while `tests/` exists. Changelogs are history and are not judged.
+**Rule.** A relative link in a Markdown file names a file that exists, and a `#fragment` names a
+GitHub heading slug or an `<a id>`/`name` in that file. `tests/` and `fixtures/` are not judged.
+`AGENTS.md` does not claim there are no tests while `tests/` exists. Changelogs are history
+and are not judged.
 **Why.** A dead reference sends the reader looking for something that is gone.
 **Instead of.** Finding it when someone follows the link.
 check: doc-stale-ref

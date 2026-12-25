@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- `canon verify` fails a Markdown link whose `#fragment` is not a heading slug or `<a id>` in the target file.
 - `canon verify` fails `@testing-library/react` in a package that is not a published library.
 - `canon verify` fails a `biome format --write` script; use `biome check --write`.
 - `canon verify` fails an import of `next/font/google`; fonts are self-hosted with `next/font/local`.
