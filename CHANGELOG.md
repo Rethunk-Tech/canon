@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- `canon verify` fails `@testing-library/react` in a package that is not a published library.
 - `canon verify` fails a `biome format --write` script; use `biome check --write`.
 - `canon verify` fails an import of `next/font/google`; fonts are self-hosted with `next/font/local`.
 - Biome `noInferrableTypes`, `noProcessGlobal`, `noImplicitCoercions` and `noEqualsToNull` keep their level with `"fix": "none"` so their autofixes do not rewrite code.

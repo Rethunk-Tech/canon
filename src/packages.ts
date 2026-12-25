@@ -1,6 +1,7 @@
 import { basename } from 'node:path'
 import { mapping, parseData } from './commands.ts'
 import { type Lang, withoutComments } from './comments.ts'
+import { publishes } from './detect.ts'
 import { isPlainObject } from './jsonc.ts'
 import { ownFiles, read } from './tracked.ts'
 
@@ -99,7 +100,29 @@ function noVercel(dir: string): string | null {
     : `${hits.join(', ')}: remove it; deployments do not run on Vercel`
 }
 
+function testingLibraryInApp(dir: string): string | null {
+  const hits = ownFiles(dir)
+    .filter((f) => basename(f) === 'package.json')
+    .flatMap((file) => {
+      const text = read(dir, file)
+      const manifest = parseData(file, text)
+      if (!isPlainObject(manifest) || publishes(manifest)) {
+        return []
+      }
+      return DEP_FIELDS.flatMap((field) => Object.keys(mapping(manifest[field])))
+        .filter((name) => name === '@testing-library/react')
+        .map(
+          (name) =>
+            `${file}:${text.slice(0, text.indexOf(`"${name}"`)).split('\n').length} ${name}`,
+        )
+    })
+  return hits.length === 0
+    ? null
+    : `${hits.join(', ')}: drop it; app tests use the framework runner, not Testing Library`
+}
+
 export const PACKAGE_CHECKS: Record<string, Check> = {
+  'no-testing-library-react': testingLibraryInApp,
   'no-ts-node': never(/^ts-node$/u, 'run TypeScript with tsx'),
   'no-jest': never(
     /^(?:jest|ts-jest|babel-jest|@jest\/globals|@types\/jest|jest-environment-jsdom)$/u,

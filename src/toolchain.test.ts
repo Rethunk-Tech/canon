@@ -126,9 +126,22 @@ test('banned packages, uuid, lockfiles and Vercel', () => {
     'bun-lockfile-only',
     'no-vercel',
     'no-jest',
+    'no-testing-library-react',
   ]) {
     expect(check(name, good), name).toBeNull()
   }
+  const app = repo({
+    'package.json': json({ private: true, dependencies: { '@testing-library/react': '1' } }),
+  })
+  expect(check('no-testing-library-react', app)).not.toBeNull()
+  const lib = repo({
+    'package.json': json({
+      name: 'react-load-hooks',
+      exports: { '.': './dist/index.js' },
+      dependencies: { '@testing-library/react': '1' },
+    }),
+  })
+  expect(check('no-testing-library-react', lib)).toBeNull()
 })
 
 test('Next rules', () => {

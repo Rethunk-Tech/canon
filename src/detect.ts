@@ -240,7 +240,7 @@ const BUILT_TYPES = /\.d\.[cm]?ts"/u
  * TypeScript consumers in sibling repositories. A private app's hand-written `main`, or a
  * CLI a bundler builds, advertises no declarations and emits nothing for `tsc` to own.
  */
-function publishes(manifest: Record<string, unknown>): boolean {
+export function publishes(manifest: Record<string, unknown>): boolean {
   const entries = JSON.stringify([manifest.bin, manifest.main, manifest.exports])
   const declarations = JSON.stringify([manifest.types, manifest.typings, manifest.exports])
   return (manifest.private !== true && BUILT_ENTRY.test(entries)) || BUILT_TYPES.test(declarations)
