@@ -83,8 +83,8 @@ test('the README tier checks pass a split layout and name each category', () => 
   expect(run('doc-stale-ref', bad)).not.toContain('gone.md')
   const linked = repo({
     'README.md':
-      '[ok](a.md#hello-world) [dup](a.md#hello-world-1) [id](a.md#explicit)\n[miss](a.md#nope)\n',
-    'a.md': '# Hello, World\n# Hello, World\n<a id="explicit"></a>\n',
+      '[ok](a.md#hello-world) [amp](a.md#theming--brand) [dup](a.md#hello-world-1) [id](a.md#explicit)\n[miss](a.md#nope)\n',
+    'a.md': '# Hello, World\n# Theming & Brand\n# Hello, World\n<a id="explicit"></a>\n',
     'tests/x.md': '[n](../missing.md#gone)\n',
     'fixtures/y.md': '[n](../missing.md#gone)\n',
   })

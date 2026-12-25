@@ -204,12 +204,7 @@ const SKIP_MD = /(?:^|\/)(?:tests|fixtures)(?:\/|$)/u
 const NO_TESTS = /no automated test(?:s| suite)?/iu
 
 function githubSlug(title: string): string {
-  return title
-    .replace(HTML_TAG, '')
-    .toLowerCase()
-    .replace(PUNCT, '')
-    .trim()
-    .replace(/[ _]+/g, '-')
+  return title.replace(HTML_TAG, '').toLowerCase().replace(PUNCT, '').replace(/\s/g, '-')
 }
 
 function anchorsOf(text: string): Set<string> {
