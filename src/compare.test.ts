@@ -58,6 +58,15 @@ describe('compare', () => {
     ).toBeNull()
   })
 
+  test('a repo restating a rule at the same level without fix matches canon fix none', () => {
+    const rule = 'linter.rules.style.noInferrableTypes'
+    const canon = { level: 'on', fix: 'none' }
+    expect(compareValue(rule, canon, 'on')).toBeNull()
+    expect(compareValue(rule, canon, { level: 'on' })).toBeNull()
+    expect(compareValue(rule, canon, { level: 'on', fix: 'none' })).toBeNull()
+    expect(compareValue(rule, canon, { level: 'error' })).not.toBeNull()
+  })
+
   test('a bare canon level ignores the repository fix, not its options', () => {
     const rule = 'linter.rules.style.useImportsFirst'
     expect(compareValue(rule, 'error', { level: 'error', fix: 'none' })).toBeNull()

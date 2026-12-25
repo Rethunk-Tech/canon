@@ -499,16 +499,32 @@ function compareRelease(canon: string, repo: unknown): Mismatch | null {
 }
 
 /**
- * A bare canon level is met by the object form with that level. `fix` only says how a
- * finding is repaired, so it is the repository's own; `options` can change what is
+ * A rule stated as a level string or `{ level, fix }` matches the other spelling at the
+ * same level. `fix` only says how a finding is repaired; `options` can change what is
  * reported, so a repository that sets some still differs.
  */
-function sameLevel(canonValue: unknown, repoValue: unknown): boolean {
+function levelOf(v: unknown): string | undefined {
+  if (typeof v === 'string') {
+    return v
+  }
+  return isPlainObject(v) && typeof v.level === 'string' ? v.level : undefined
+}
+
+function onlyLevelOrFix(v: unknown): boolean {
   return (
-    typeof canonValue === 'string' &&
-    isPlainObject(repoValue) &&
-    repoValue.level === canonValue &&
-    Object.keys(repoValue).every((k) => k === 'level' || k === 'fix')
+    typeof v === 'string' ||
+    (isPlainObject(v) && Object.keys(v).every((k) => k === 'level' || k === 'fix'))
+  )
+}
+
+function sameLevel(canonValue: unknown, repoValue: unknown): boolean {
+  const canonLevel = levelOf(canonValue)
+  const repoLevel = levelOf(repoValue)
+  return (
+    canonLevel !== undefined &&
+    repoLevel === canonLevel &&
+    onlyLevelOrFix(canonValue) &&
+    onlyLevelOrFix(repoValue)
   )
 }
 

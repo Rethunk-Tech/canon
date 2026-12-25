@@ -104,6 +104,8 @@
             "maxLines": 800
           }
         },
+        // canon ts-biomejs-biome-00057
+        "noInferrableTypes": { "level": "on", "fix": "none" },
         // canon ts-biomejs-biome-00051
         "useConsistentTypeDefinitions": { "level": "on", "options": { "style": "type" } },
         // canon ts-biomejs-biome-00008
@@ -149,6 +151,8 @@
       },
 
       "complexity": {
+        // canon ts-biomejs-biome-00057
+        "noImplicitCoercions": { "level": "on", "fix": "none" },
         // canon ts-biomejs-biome-00044
         "noUnnecessaryTemplateExpression": "error",
         "noUselessStringConcat": "error",
@@ -177,6 +181,8 @@
       },
 
       "correctness": {
+        // canon ts-biomejs-biome-00057
+        "noProcessGlobal": { "level": "on", "fix": "none" },
         // canon ts-biomejs-biome-00031
         "useImportExtensions": "on",
         // canon ts-biomejs-biome-00056 — the one component whose `id` prop is a link target
@@ -194,6 +200,8 @@
       },
 
       "suspicious": {
+        // canon ts-biomejs-biome-00057
+        "noEqualsToNull": { "level": "on", "fix": "none" },
         // canon ts-biomejs-biome-00034
         "noBitwiseOperators": "off",
         // canon ts-biomejs-biome-00021

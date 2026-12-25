@@ -648,3 +648,16 @@ severity: required
 key: biome.jsonc#overrides.10
 key: biome.jsonc#linter.rules.correctness.useUniqueElementIds
 severity: recommended
+
+### canon ts-biomejs-biome-00057
+
+**Rule.** `noInferrableTypes`, `noProcessGlobal`, `noImplicitCoercions` and `noEqualsToNull`
+keep reporting at their default level, with `"fix": "none"`.
+**Why.** Their autofixes break code: Biome 2.6.12 `--write` strips an explicit `: boolean`
+and injects `node:process` into a client file; the other two change meaning under `--unsafe`.
+**Instead of.** Leaving the safe or unsafe autofix on, or turning the rules off.
+key: biome.jsonc#linter.rules.style.noInferrableTypes
+key: biome.jsonc#linter.rules.correctness.noProcessGlobal
+key: biome.jsonc#linter.rules.complexity.noImplicitCoercions
+key: biome.jsonc#linter.rules.suspicious.noEqualsToNull
+severity: recommended
