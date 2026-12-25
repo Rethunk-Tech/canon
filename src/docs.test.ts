@@ -83,16 +83,19 @@ test('the README tier checks pass a split layout and name each category', () => 
   expect(run('doc-stale-ref', bad)).not.toContain('gone.md')
   const linked = repo({
     'README.md':
-      '[ok](a.md#hello-world) [amp](a.md#theming--brand) [dup](a.md#hello-world-1) [id](a.md#explicit)\n[miss](a.md#nope)\n',
-    'a.md': '# Hello, World\n# Theming & Brand\n# Hello, World\n<a id="explicit"></a>\n',
+      '[ok](a.md#hello-world) [amp](a.md#theming--brand) [dup](a.md#hello-world-1) [id](a.md#explicit)\n[miss](a.md#nope)\n[tag](a.md#sized) [label](a.md#see-the-guide) [code](a.md#get-id) [line](src/a.ts#L3)\n',
+    'src/a.ts': 'export {}\n',
+    'a.md': '# Hello, World\n# Theming & Brand\n# Hello, World\n<a id="explicit"></a>\n<h2 align="left" id="sized">Sized</h2>\n# See [the guide](b.md)\n# `get <id>`\n',
     'tests/x.md': '[n](../missing.md#gone)\n',
-    'fixtures/y.md': '[n](../missing.md#gone)\n',
+    'tests/fixtures/y.md': '[n](../a.md#gone)\n[n](../../a.md#gone)\n',
   })
   const refs = run('doc-stale-ref', linked)
   expect(refs).toContain('README.md:2')
   expect(refs).toContain('#nope')
-  expect(refs).not.toContain('tests/')
-  expect(refs).not.toContain('fixtures/')
+  expect(refs).not.toContain('README.md:3')
+  // A dead file is reported in any Markdown; only a fixture's fragments are left alone.
+  expect(refs).toContain('tests/x.md:1')
+  expect(refs).not.toContain('tests/fixtures/y.md:2')
   expect(refs).not.toContain('hello-world)')
   // A README alone is a repository that never took the tiers.
   expect(run('doc-tiers', repo({ 'README.md': 'x' }))).toBeNull()

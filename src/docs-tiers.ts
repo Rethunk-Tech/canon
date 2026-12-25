@@ -197,14 +197,21 @@ const PLACEHOLDER = /[{}$*<>]/u
 const AFTER_PATH = /[#?].*$/u
 const FRAGMENT = /#([^?#]*)/u
 const HEADING = /^#{1,6}\s+(.+?)\s*#*\s*$/u
-const HTML_TAG = /<[^>]+>/gu
-const ANCHOR_ATTR = /<a\s+[^>]*(?:id|name)\s*=\s*["']([^"']+)["'][^>]*>/giu
+// A tag drops out of a slug, but `<x>` inside a code span is its text; a link leaves its label.
+const TAG_OR_CODE = /(`[^`]*`)|<[^>]+>/gu
+const LINK_LABEL = /!?\[([^\]]*)\]\([^)]*\)/gu
+const ANCHOR_ATTR = /<[a-z][a-z0-9]*\s(?:[^>]*\s)?(?:id|name)\s*=\s*["']([^"']+)["']/giu
 const PUNCT = /[^\p{L}\p{N}\p{M} _-]/gu
-const SKIP_MD = /(?:^|\/)(?:tests|fixtures)(?:\/|$)/u
+const FIXTURE = /(?:^|\/)fixtures\//u
 const NO_TESTS = /no automated test(?:s| suite)?/iu
 
 function githubSlug(title: string): string {
-  return title.replace(HTML_TAG, '').toLowerCase().replace(PUNCT, '').replace(/\s/g, '-')
+  return title
+    .replace(LINK_LABEL, '$1')
+    .replace(TAG_OR_CODE, '$1')
+    .toLowerCase()
+    .replace(PUNCT, '')
+    .replace(/\s/gu, '-')
 }
 
 function anchorsOf(text: string): Set<string> {
@@ -236,7 +243,7 @@ export function docStaleRef(dir: string): string | null {
   const files = tracked(dir)
   const found: Finding[] = []
   for (const { path, mode } of files) {
-    if (mode === '120000' || !path.endsWith('.md') || HISTORY.test(path) || SKIP_MD.test(path)) {
+    if (mode === '120000' || !path.endsWith('.md') || HISTORY.test(path)) {
       continue
     }
     const full = join(dir, path)
@@ -259,6 +266,8 @@ export function docStaleRef(dir: string): string | null {
         if (
           hash !== undefined &&
           hash !== '' &&
+          dest.endsWith('.md') &&
+          !FIXTURE.test(path) &&
           !anchorsOf(readFileSync(dest, 'utf8')).has(decodeURI(hash))
         ) {
           found.push([
