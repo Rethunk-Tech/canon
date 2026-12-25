@@ -64,6 +64,21 @@ test('biome check needs --error-on-warnings unless it writes', () => {
   ).toBeNull()
 })
 
+test('biome format --write is the wrong write command', () => {
+  expect(
+    check(
+      'biome-check-write',
+      repo({ 'package.json': scripts({ fmt: 'biome format --write .' }) }),
+    ),
+  ).not.toBeNull()
+  expect(
+    check(
+      'biome-check-write',
+      repo({ 'package.json': scripts({ fmt: 'biome check --write .', show: 'biome format .' }) }),
+    ),
+  ).toBeNull()
+})
+
 test('hooks need a staged scan, a pre-push gate and a gitleaks config', () => {
   const bad = repo({ 'lefthook.yml': hooks('gitleaks dir .', 'bun test') })
   expect(check('hooks-staged-scan', bad)).not.toBeNull()

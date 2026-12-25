@@ -80,7 +80,19 @@ function biomeErrorOnWarnings(dir: string): string | null {
     : `${hits.map((c) => c.at).join(', ')} runs Biome without --error-on-warnings, so a warning passes; add the flag`
 }
 
+function biomeCheckNotFormat(dir: string): string | null {
+  const hits = packageCommands(dir).filter((command) => {
+    const args = argsOf(command, BIOME)
+    const verb = args?.find((a) => !a.startsWith('-'))
+    return args !== null && verb === 'format' && args.some((a) => a === '--write' || a === '--fix')
+  })
+  return hits.length === 0
+    ? null
+    : `${hits.map((c) => c.at).join(', ')} runs biome format --write, which misses lint; use \`biome check --write\``
+}
+
 export const TOOLCHAIN_CHECKS: Record<string, (dir: string) => string | null> = {
   'tsc-solution-build': tscSolutionBuild,
   'biome-error-on-warnings': biomeErrorOnWarnings,
+  'biome-check-write': biomeCheckNotFormat,
 }
