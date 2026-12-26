@@ -34,7 +34,7 @@ jobs:
           go install github.com/Rethunk-Tech/rethunk-gate-cli/cmd/gate@52d5d0ea0af72e69fe7cddfeb9e8f24fc4fcf929 # v0.12.0
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
-      - uses: Rethunk-Tech/gh-actions/setup-bun@87cc6c4b486ae89f253f44bc5fa028e21ceaaf35 # v1.38
+      - uses: Rethunk-Tech/gh-actions/setup-bun@f0d929d6021298eb90360c8630c208e854957def # v1.39
         with:
           run-audit: "true"
           run-test: "true"
