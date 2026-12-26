@@ -7,11 +7,14 @@ used-by: Rethunk-Tech/canon
 ### canon patterns-ci-gate-00001
 
 **Rule.** Every repository runs its full gate in CI on every push: lint, typecheck, test
-and build, whichever of them it has.
+and build, whichever of them it has. A private
+repository whose organisation's included minutes would not cover that may instead run it on
+pull requests, once a day when the default branch changed, and by hand.
 **Why.** A local gate proves one machine's caches, tools and uncommitted files passed, and a pre-push hook is skipped by one flag or a clone that never installed it. CI runs the same steps from a clean checkout of exactly what was pushed, with nothing skippable and the result visible to every reader of the commit.
 **Instead of.** Relying on the local gate or a pre-push hook alone, which leaves a broken
 default branch undetected until someone else pulls it; or running a subset in CI to save
-minutes, which reports green on the steps that were never run.
+minutes, which reports green on the steps that were never run. The private-repository
+schedule changes when the gate runs, never what it runs.
 severity: recommended
 
 ### canon patterns-ci-gate-00002

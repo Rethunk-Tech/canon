@@ -6,8 +6,8 @@ used-by: Rethunk-Tech/dom-input-nav
 
 ### canon ts-playwright-test-00001
 
-**Rule.** A repository with a Playwright suite runs it in CI on every push, in Chromium
-alone, and a run that finds no tests fails.
+**Rule.** A repository with a Playwright suite runs it in the CI gate (patterns-ci-gate-00001), in
+Chromium alone, and a run that finds no tests fails.
 **Why.** A suite that runs only on a developer's machine rots unseen. Playwright already exits non-zero on "No tests found", so the guard is free as long as CI does not override it. Chromium alone catches rendering and flow regressions at a third of three engines' time.
 **Instead of.** Keeping the suite local-only because it is expensive per push, or adding WebKit and Firefox projects for engine differences these applications do not depend on.
 
