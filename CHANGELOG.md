@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
 - GitHub heading slugs keep a doubled dash where dropped punctuation sat between words.
 - `canon verify` fails a Markdown link whose `#fragment` is not a heading slug or `<a id>` in the target file.
 - `canon verify` fails `@testing-library/react` in a package that is not a published library.
