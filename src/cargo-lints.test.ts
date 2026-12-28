@@ -1,11 +1,23 @@
-import { expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { afterAll, expect, test } from 'bun:test'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { resolveChain } from './programs.ts'
 
+const made: string[] = []
+const scratch = (prefix: string) => {
+  const dir = mkdtempSync(join(tmpdir(), prefix))
+  made.push(dir)
+  return dir
+}
+afterAll(() => {
+  for (const dir of made) {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('a crate with [lints] workspace = true reads the workspace root lints', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'canon-cargo-'))
+  const dir = scratch('canon-cargo-')
   mkdirSync(join(dir, 'crates/a'), { recursive: true })
   writeFileSync(
     join(dir, 'Cargo.toml'),
