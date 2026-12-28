@@ -2,7 +2,29 @@ name: CI
 
 on:
   pull_request:
+    paths-ignore:
+      [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "HUMANS.md",
+        "README.md",
+        "DESIGN.md",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+      ]
   push:
+    paths-ignore:
+      [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "HUMANS.md",
+        "README.md",
+        "DESIGN.md",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+      ]
     branches: [main]
 
 permissions:
