@@ -1,4 +1,4 @@
-# canon patterns-hooks-00001 (pre-commit: gitleaks only) and patterns-hooks-00002 (pre-push: gate)
+# canon patterns-hooks-00001 (pre-commit: gitleaks) and patterns-hooks-00002 (pre-push: gate)
 pre-commit:
   jobs:
     - name: gitleaks

@@ -20,11 +20,9 @@ pre-push:
 
 ### canon patterns-hooks-00001
 
-**Rule.** The lefthook config has a pre-commit job that runs the staged gitleaks scan (`gitleaks git --pre-commit --staged`, patterns-gitleaks-00003). pre-commit carries only checks too fast to notice and scoped to the staged change; the full gate runs on pre-push.
-**Why.** A slow pre-commit is what people skip with `--no-verify`. A repository-wide check
-on commit also blocks every writer while any one file in the tree is mid-edit, including
-files the commit does not contain. Editors already format files as they are saved.
-**Instead of.** Lint, typecheck or tests of the whole tree on pre-commit.
+**Rule.** The lefthook config has a pre-commit job that runs the staged gitleaks scan (`gitleaks git --pre-commit --staged`, patterns-gitleaks-00003). pre-commit may also run lint and type checks, when they check the content exactly as staged, so unstaged work in a shared tree never blocks a commit (`scripts/check-staged.sh` in Rethunk-Tech/bosun is the reference). It runs no check when no code file is staged, and stays under about 5 seconds. Tests stay out of pre-commit; the full gate runs on pre-push.
+**Why.** A slow pre-commit is what people skip with `--no-verify`. A check that reads the working tree on commit blocks every writer while any one file in it is mid-edit, including files the commit does not contain. Editors already format files as they are saved.
+**Instead of.** Lint or typecheck of the working tree on pre-commit, or any test on pre-commit.
 check: hooks-staged-scan
 severity: required
 

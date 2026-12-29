@@ -101,6 +101,11 @@ test('hooks need a staged scan, a pre-push gate and a gitleaks config', () => {
     expect(check('hooks-staged-scan', good)).toBeNull()
     expect(check('gitleaks-config', good)).toBeNull()
   }
+  // patterns-hooks-00001 lets pre-commit carry staged lint and type checks beside the scan.
+  const withLint = repo({
+    'lefthook.yml': `pre-commit:\n  jobs:\n    - run: scripts/check-staged.sh\n    - run: ${SCAN}\npre-push:\n  jobs:\n    - run: gate\n`,
+  })
+  expect(check('hooks-staged-scan', withLint)).toBeNull()
 }, 60_000)
 
 test('banned packages, uuid, lockfiles and Vercel', () => {

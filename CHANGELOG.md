@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The pre-commit hook rule (`patterns-hooks-00001`) allows lint and type checks on the staged content only; tests stay on pre-push.
+
 ## [0.4.0] - 2026-12-27
 
 - GitHub heading slugs keep a doubled dash where dropped punctuation sat between words.
