@@ -8,6 +8,7 @@ const SETTINGS = /(?:^|\/)settings(?:\.local)?\.json$/u
 const LEADING_WILDCARD = /^(?:\*|(?:Bash|PowerShell)\(\s*\*)/u
 const HOLDER_LINE = /copyright|©|^licensor|^licensed work:/iu
 const LEGAL_NAME = 'Rethunk.Tech, LLC'
+const OUR_NAME = /rethunk[ .-]?tech/iu
 
 /** One problem per tracked file that `keep` selects and `judge` faults; symlinks are skipped. */
 function judgeFiles(
@@ -55,7 +56,7 @@ function licenseHolder(dir: string): string | null {
         .some(
           (line) =>
             HOLDER_LINE.test(line.trim()) &&
-            /rethunk[ .-]?tech/iu.test(line) &&
+            OUR_NAME.test(line) &&
             !line.includes(LEGAL_NAME),
         )
         ? `does not name the holder "${LEGAL_NAME}"`
@@ -78,9 +79,7 @@ function allowLeadingWildcard(dir: string): string | null {
     (path) => SETTINGS.test(path),
     (text) => {
       const bad = allowRules(text).filter((rule) => LEADING_WILDCARD.test(rule))
-      return bad.length === 0
-        ? undefined
-        : `allow rule starts with a wildcard: ${bad.join(', ')}`
+      return bad.length === 0 ? undefined : `allow rule starts with a wildcard: ${bad.join(', ')}`
     },
   )
 }
