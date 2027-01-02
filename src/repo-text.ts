@@ -55,9 +55,7 @@ function licenseHolder(dir: string): string | null {
         .split('\n')
         .some(
           (line) =>
-            HOLDER_LINE.test(line.trim()) &&
-            OUR_NAME.test(line) &&
-            !line.includes(LEGAL_NAME),
+            HOLDER_LINE.test(line.trim()) && OUR_NAME.test(line) && !line.includes(LEGAL_NAME),
         )
         ? `does not name the holder "${LEGAL_NAME}"`
         : undefined,
