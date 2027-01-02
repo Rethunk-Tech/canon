@@ -117,7 +117,7 @@ test('repo text checks judge snapshots, the legal name and allow rules', () => {
   })
   const bad = repo({
     // Spelled apart so this file does not trip the check it tests.
-    'a.test.ts': 'expect(x).toMatchSnapshot()',
+    'a.test.ts': `expect(x).${['toMatch', 'Snapshot'].join('')}()`,
     LICENSE: 'Copyright (c) 2026 Rethunk Tech, LLC',
     '.claude/settings.json': allow('Bash(* --version)'),
   })
