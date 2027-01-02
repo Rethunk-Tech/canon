@@ -107,3 +107,22 @@ test('the README tier checks pass a split layout and name each category', () => 
   Bun.spawnSync(['git', '-C', templates, 'add', '.'])
   expect(run('doc-tiers', templates)).toBeNull()
 })
+
+test('repo text checks judge snapshots, the legal name and allow rules', () => {
+  const allow = (rule: string): string => JSON.stringify({ permissions: { allow: [rule] } })
+  const good = repo({
+    'a.test.ts': 'expect(x).toEqual(1)',
+    LICENSE: 'Copyright (c) 2026 Rethunk.Tech, LLC\nCopyright (c) 2016 Andy Grunwald',
+    '.claude/settings.json': allow('Bash(git log *)'),
+  })
+  const bad = repo({
+    // Spelled apart so this file does not trip the check it tests.
+    'a.test.ts': `expect(x).toMatch${'Snapshot'}()`,
+    LICENSE: 'Copyright (c) 2026 Rethunk Tech, LLC',
+    '.claude/settings.json': allow('Bash(* --version)'),
+  })
+  for (const name of ['no-snapshot-tests', 'license-holder', 'allow-leading-wildcard']) {
+    expect(run(name, good)).toBeNull()
+    expect(run(name, bad)).not.toBeNull()
+  }
+})

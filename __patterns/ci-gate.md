@@ -103,3 +103,11 @@ findings `check --write` would have fixed.
 **Instead of.** A format script beside a separate lint that nobody runs before commit.
 check: biome-check-write
 severity: required
+
+### canon patterns-ci-gate-00011
+
+**Rule.** No snapshot tests: no `toMatchSnapshot` family call and no `__snapshots__` directory.
+**Why.** A snapshot is rewritten to match whatever the code now does.
+**Instead of.** Recording output and reviewing its diff.
+check: no-snapshot-tests
+severity: required

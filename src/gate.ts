@@ -23,6 +23,7 @@ import {
 import { HOOK_CHECKS } from './hooks.ts'
 import { isPlainObject, parseConfig } from './jsonc.ts'
 import { LIBRARY_CHECKS } from './library.ts'
+import { REPO_TEXT_CHECKS } from './repo-text.ts'
 import { NEXT_CHECKS } from './nextrules.ts'
 import { PACKAGE_CHECKS } from './packages.ts'
 import { reqNames } from './pyreq.ts'
@@ -259,6 +260,7 @@ export const CHECKOUT_CHECKS: ReadonlySet<string> = new Set([
   ...Object.keys(TODO_CHECKS),
   ...Object.keys(DOC_TIER_CHECKS),
   ...Object.keys(LIBRARY_CHECKS),
+  ...Object.keys(REPO_TEXT_CHECKS),
   ...SHARED_SCRIPTS.map((name) => `shared-script-${name}`),
 ])
 
@@ -297,6 +299,7 @@ export const CHECKS: Record<string, ((dir: string) => string | null) | undefined
   ...TODO_CHECKS,
   ...DOC_TIER_CHECKS,
   ...LIBRARY_CHECKS,
+  ...REPO_TEXT_CHECKS,
   ...Object.fromEntries(
     SHARED_SCRIPTS.map((name) => [
       `shared-script-${name}`,

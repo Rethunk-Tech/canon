@@ -65,3 +65,20 @@ and are not judged.
 **Instead of.** Finding it when someone follows the link.
 check: doc-stale-ref
 severity: required
+
+### canon patterns-docs-00007
+
+**Rule.** A LICENSE line that names Rethunk Tech spells it `Rethunk.Tech, LLC`.
+**Why.** It is the legal name of the holder.
+**Instead of.** "Rethunk Tech", "Rethunk-Tech" or "Rethunk Technologies".
+check: license-holder
+severity: required
+
+### canon patterns-docs-00008
+
+**Rule.** No allow rule in a tracked `settings.json` or `settings.local.json` starts with a
+wildcard; deny and ask rules may.
+**Why.** A leading wildcard in a command pattern matches any program.
+**Instead of.** Allowing `* --version`.
+check: allow-leading-wildcard
+severity: required
